@@ -168,28 +168,7 @@ Network Devices
 * **[PollDevice](PollDevice)** — polls packets from network device (kernel)
 * **[ToDevice](ToDevice)** — sends packets to network device (Linux kernel)
 * **[ToDevice.u](ToDevice.u)** — sends packets to network device (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
-This element is NOT thread safe. This element supports both push and pull.
-In push mode, it will batch packets up to BURST then sends them. If the
-output rings are full, it will either block until there is some space (if
-
-     BLOCKANT is set) or it will internally queue the packets and finally drops
-     them if there is still not enough space.
-&#61;item DEVNAME
-String Device name
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use as many
-queues as threads which can end up in this element.
-&#61;item IQUEUE (push mode only)
-Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
-&#61;item BLOCKING (push mode only)
-Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
-&#61;item MAXTHREADS
-Maximum number of threads to use.
-&#61;item BURST
-Number of packets to batch before sending them out.
+* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
 * **[ToDPDKRing](ToDPDKRing)** — sends packets to a circular ring buffer using DPDK (user-level).
 * **[ToSimDevice.u](ToSimDevice.u)** — sends packets to simulated network device
 * **[ToUserDevice](ToUserDevice)** — Pass packets to user-level programs via a character device.
@@ -209,31 +188,10 @@ Host and Socket Communication
 * **[MonitoringReportSocket](MonitoringReportSocket)** — a socket transport (user-level)
 * **[RawSocket](RawSocket)** — transports raw IP packets via safe raw sockets (user-level)
 * **[Socket](Socket)** — a socket transport (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
-This element is NOT thread safe. This element supports both push and pull.
-In push mode, it will batch packets up to BURST then sends them. If the
-output rings are full, it will either block until there is some space (if
-
-     BLOCKANT is set) or it will internally queue the packets and finally drops
-     them if there is still not enough space.
-&#61;item DEVNAME
-String Device name
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use as many
-queues as threads which can end up in this element.
-&#61;item IQUEUE (push mode only)
-Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
-&#61;item BLOCKING (push mode only)
-Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
-&#61;item MAXTHREADS
-Maximum number of threads to use.
-&#61;item BURST
-Number of packets to batch before sending them out.
 * **[ToHost](ToHost)** — sends packets to Linux
 * **[ToHost.u](ToHost.u)** — sends packets to Linux via Universal TUN/TAP device.
 * **[ToHostSniffers](ToHostSniffers)** — sends packets to Linux packet sniffers
+* **[ToNetmapDevice](ToNetmapDevice)**
 * **[ToRawSocket](ToRawSocket)** — sends IP packets through a safe raw socket (user-level)
 * **[ToSocket](ToSocket)** — sends data to socket (user-level)
 * **[UMLSwitch](UMLSwitch)** — Connects to a UML switch daemon
@@ -1184,50 +1142,7 @@ returns the underlying 802.11 packet.
 * **[TimestampDiff](TimestampDiff)**
 * **[ToDevice](ToDevice)** — sends packets to network device (Linux kernel)
 * **[ToDevice.u](ToDevice.u)** — sends packets to network device (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
-This element is NOT thread safe. This element supports both push and pull.
-In push mode, it will batch packets up to BURST then sends them. If the
-output rings are full, it will either block until there is some space (if
-
-     BLOCKANT is set) or it will internally queue the packets and finally drops
-     them if there is still not enough space.
-&#61;item DEVNAME
-String Device name
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use as many
-queues as threads which can end up in this element.
-&#61;item IQUEUE (push mode only)
-Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
-&#61;item BLOCKING (push mode only)
-Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
-&#61;item MAXTHREADS
-Maximum number of threads to use.
-&#61;item BURST
-Number of packets to batch before sending them out.
-* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
-This element is NOT thread safe. This element supports both push and pull.
-In push mode, it will batch packets up to BURST then sends them. If the
-output rings are full, it will either block until there is some space (if
-
-     BLOCKANT is set) or it will internally queue the packets and finally drops
-     them if there is still not enough space.
-&#61;item DEVNAME
-String Device name
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use as many
-queues as threads which can end up in this element.
-&#61;item IQUEUE (push mode only)
-Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
-&#61;item BLOCKING (push mode only)
-Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
-&#61;item MAXTHREADS
-Maximum number of threads to use.
-&#61;item BURST
-Number of packets to batch before sending them out.
+* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
 * **[ToDPDKRing](ToDPDKRing)** — sends packets to a circular ring buffer using DPDK (user-level).
 * **[ToDump](ToDump)** — writes packets to a tcpdump file
 * **[ToHost](ToHost)** — sends packets to Linux
@@ -1236,6 +1151,7 @@ Number of packets to batch before sending them out.
 * **[ToIPFlowDumps](ToIPFlowDumps)** — creates separate trace files for each TCP/UDP flow
 * **[ToIPSummaryDump](ToIPSummaryDump)** — writes packet summary information to an ASCII file
 * **[TokenBucketTest](TokenBucketTest)** — runs regression tests for token bucket
+* **[ToNetmapDevice](ToNetmapDevice)**
 * **[ToRawSocket](ToRawSocket)** — sends IP packets through a safe raw socket (user-level)
 * **[ToSimDevice.u](ToSimDevice.u)** — sends packets to simulated network device
 * **[ToSimTrace](ToSimTrace)** — adds trace entries to an ns2 trace file
