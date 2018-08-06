@@ -5,28 +5,38 @@ NAME
 ----
 
 **TimestampDiff** — Click element;
-Compute the difference between the recorded timestamp of a packet using
-[RecordTimestamp](RecordTimestamp) and a fresh timestamp. Computations are performed only for
-numbered packets, either by a [NumberPacket](NumberPacket) element or an external entity.
-Arguments:
-&#61;item RECORDER
-Instance of [RecordTimestamp](RecordTimestamp) that provides the initial timestamp.
-&#61;item OFFSET
-Integer. Offset in the packet where the timestamp resides.
-&#61;item N
-Size of the reservoir. Defaults to 0.
-&#61;item MAXDELAY
-Integer. Maximum delay in milliseconds. If a packet exhibits such a delay (or greater),
-the user is notified. Defaults to 1000 ms (1 sec).
+
 
 SYNOPSIS
 --------
 
 TimestampDiff()
+<br />
+Compute the RTT of packets marked with [RecordTimestamp](RecordTimestamp)
 
 <strong>Ports</strong>: 1 input, 1-2 outputs<br />
 <strong>Processing</strong>: push<br />
 <strong>Drivers</strong>: userlevel<br />
+
+DESCRIPTION
+-----------
+
+Compute the difference between the recorded timestamp of a packet using
+[RecordTimestamp](RecordTimestamp) and a fresh timestamp. Computations are performed only for
+numbered packets, either by a [NumberPacket](NumberPacket) element or an external entity.
+
+Arguments:
+
+* RECORDER —
+Instance of [RecordTimestamp](RecordTimestamp) that provides the initial timestamp.
+* OFFSET —
+Integer. Offset in the packet where the timestamp resides.
+* N —
+Size of the reservoir. Defaults to 0.
+* MAXDELAY —
+Integer. Maximum delay in milliseconds. If a packet exhibits such a delay (or greater),
+the user is notified. Defaults to 1000 ms (1 sec).
+
 
 SEE ALSO
 --------

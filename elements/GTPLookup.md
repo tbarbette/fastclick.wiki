@@ -5,7 +5,7 @@ NAME
 ----
 
 **GTPLookup** — Click element;
-decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
+Encapsulates packets in their intended GTP return id.
 
 SYNOPSIS
 --------
@@ -18,7 +18,8 @@ GTPLookup()
 DESCRIPTION
 -----------
 
-
+Finds from the 5 tuple of a packet returning from the MEC the right
+GTP return ID.
 
 
 SEE ALSO

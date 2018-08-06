@@ -5,14 +5,14 @@ NAME
 ----
 
 **GTPEncap** — Click element;
-encapsulates packets in static GPRS Tunneling Protocol header.
-This does not include UDP/IP Encapsulation, but GTP is usually over UDP/IP
-Does not support sequences or GTP-C.
+
 
 SYNOPSIS
 --------
 
 GTPEncap(TEID eid)
+<br />
+encapsulates GTP packets
 
 <strong>Ports</strong>: 1 input, 1 output<br />
 <strong>Processing</strong>: agnostic<br />
@@ -20,7 +20,10 @@ GTPEncap(TEID eid)
 DESCRIPTION
 -----------
 
+encapsulates packets in static GPRS Tunneling Protocol header.
+This does not include UDP/IP Encapsulation, but GTP is usually over UDP/IP
 
+Does not support sequences or GTP-C.
 
 
 SEE ALSO

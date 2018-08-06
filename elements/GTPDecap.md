@@ -5,12 +5,14 @@ NAME
 ----
 
 **GTPDecap** — Click element;
-decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
+
 
 SYNOPSIS
 --------
 
 GTPDecap()
+<br />
+decapsulates GTP packet
 
 <strong>Ports</strong>: 1 input, 1 output<br />
 <strong>Processing</strong>: agnostic<br />
@@ -18,7 +20,7 @@ GTPDecap()
 DESCRIPTION
 -----------
 
-
+decapsulates the GTP packet and set the GTP TEID in the aggregate annotation
 
 
 SEE ALSO

@@ -61,25 +61,7 @@ Timestamps
 ----------
 
 * **[AdjustTimestamp](AdjustTimestamp)** — adjust the time in the packet's timestamp annotation
-* **[RecordTimestamp](RecordTimestamp)** — record current timestamp in a vector each time a packet is pushed through this
-element.
-&#61;item COUNTER
-Relies on a specific [NumberPacket](NumberPacket) element to fetch the packet counter.
-Defaults to no COUNTER element.
-&#61;item N
-Size of the vector, defaults to 65536.
-&#61;item OFFSET
-If offset is set, the slot in the vector will be read from packet, assuming that
-the packet was previously being marked using a [NumberPacket](NumberPacket) element.
-If not set or < 0, the vector will be filled in order.
-&#61;item DYNAMIC
-If true, allows to grow the vector on runtime. This is disabled by default because it is not multi thread safe a,d creates a spike in latency that is due to the long time taken to resize. If
-the number of packets reaches a non dynamic [TimestampDiff](TimestampDiff), it will crash.
-&#61;item NET&#95;ORDER
-Writes the number in network order format and returns this number
-acounting for this format.
-If COUNTER is set, it adheres to the settings of that element.
-Otherwise, user can set it. Defaults to false.
+* **[RecordTimestamp](RecordTimestamp)**
 * **[SetTimestamp](SetTimestamp)** — store the time in the packet's timestamp annotation
 * **[SetTimestampDelta](SetTimestampDelta)** — replace packet timestamps with deltas
 * **[StoreTimestamp](StoreTimestamp)** — store packet timestamps in packet data
@@ -88,19 +70,7 @@ Otherwise, user can set it. Defaults to false.
 * **[TimeRange](TimeRange)** — monitor range of packet timestamps
 * **[TimeSortedSched](TimeSortedSched)** — merge sorted packet streams by timestamp
 * **[TimestampAccum](TimestampAccum)** — collects differences in timestamps
-* **[TimestampDiff](TimestampDiff)** — Compute the difference between the recorded timestamp of a packet using
-[RecordTimestamp](RecordTimestamp) and a fresh timestamp. Computations are performed only for
-numbered packets, either by a [NumberPacket](NumberPacket) element or an external entity.
-Arguments:
-&#61;item RECORDER
-Instance of [RecordTimestamp](RecordTimestamp) that provides the initial timestamp.
-&#61;item OFFSET
-Integer. Offset in the packet where the timestamp resides.
-&#61;item N
-Size of the reservoir. Defaults to 0.
-&#61;item MAXDELAY
-Integer. Maximum delay in milliseconds. If a packet exhibits such a delay (or greater),
-the user is notified. Defaults to 1000 ms (1 sec).
+* **[TimestampDiff](TimestampDiff)**
 
 Basic Packet Modification
 -------------------------
@@ -192,43 +162,34 @@ Network Devices
 * **[FromDevice.u](FromDevice.u)** — reads packets from network device (user-level)
 * **[FromDPDKDevice](FromDPDKDevice)** — reads packets from network device using Intel's DPDK (user-level)
 * **[FromDPDKRing](FromDPDKRing)** — reads packets from a circular ring buffer using DPDK (user-level)
-* **[FromNetmapDevice](FromNetmapDevice)** — &#61;item DEVNAME
-String.  Device number
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use all
-available queues, as RSS is probably enabled and packet will come to all RX
-queues. Be noticed that using more than 1 queue per RX thread is useless
-in 99% of cases and you should use ethtool -L &#91;interface&#93; combined N or
-equivalent to ensure that.
-&#61;item PROMISC
-Boolean.  FromNetmapDevice puts the device in promiscuous mode if PROMISC is
-true. The default is false.
-&#61;item BURST
-Unsigned integer. Maximal number of packets that will be processed before
-
-     rescheduling Click default is 32.
-&#61;item MAXTHREADS
-Maximal number of threads that this element will take to read packets from
-
-     the input queue. If unset (or negative) all threads not pinned with a
-     ThreadScheduler element will be shared among FromNetmapDevice elements and
-     other input elements supporting multiqueue (extending QueueDevice)
-&#61;item THREADOFFSET
-Define a number of assignable threads to ignore and do not use. Assignable
-threads are the one on the same numa node than this device (if NUMA is true)
-
-     and not assigned to other elements using StaticThreadSched. Default is
-     to share the threads available on the device's NUMA node equally.
-&#61;item VERBOSE
-Amount of verbosity. If 1, display warnings about potential misconfigurations. If 2, display some informations. Default to 1.
+* **[FromNetmapDevice](FromNetmapDevice)**
 * **[FromSimDevice.u](FromSimDevice.u)** — reads packets from a simulator device
 * **[FromUserDevice](FromUserDevice)** — Emit packets written to a character device.
 * **[PollDevice](PollDevice)** — polls packets from network device (kernel)
 * **[ToDevice](ToDevice)** — sends packets to network device (Linux kernel)
 * **[ToDevice.u](ToDevice.u)** — sends packets to network device (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
+* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
+This element is NOT thread safe. This element supports both push and pull.
+In push mode, it will batch packets up to BURST then sends them. If the
+output rings are full, it will either block until there is some space (if
+
+     BLOCKANT is set) or it will internally queue the packets and finally drops
+     them if there is still not enough space.
+&#61;item DEVNAME
+String Device name
+&#61;item QUEUE
+Integer.  A specific hardware queue to use. Default is 0.
+&#61;item N&#95;QUEUES
+Integer.  Number of hardware queues to use. -1 or default is to use as many
+queues as threads which can end up in this element.
+&#61;item IQUEUE (push mode only)
+Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
+&#61;item BLOCKING (push mode only)
+Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
+&#61;item MAXTHREADS
+Maximum number of threads to use.
+&#61;item BURST
+Number of packets to batch before sending them out.
 * **[ToDPDKRing](ToDPDKRing)** — sends packets to a circular ring buffer using DPDK (user-level).
 * **[ToSimDevice.u](ToSimDevice.u)** — sends packets to simulated network device
 * **[ToUserDevice](ToUserDevice)** — Pass packets to user-level programs via a character device.
@@ -248,7 +209,28 @@ Host and Socket Communication
 * **[MonitoringReportSocket](MonitoringReportSocket)** — a socket transport (user-level)
 * **[RawSocket](RawSocket)** — transports raw IP packets via safe raw sockets (user-level)
 * **[Socket](Socket)** — a socket transport (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
+* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
+This element is NOT thread safe. This element supports both push and pull.
+In push mode, it will batch packets up to BURST then sends them. If the
+output rings are full, it will either block until there is some space (if
+
+     BLOCKANT is set) or it will internally queue the packets and finally drops
+     them if there is still not enough space.
+&#61;item DEVNAME
+String Device name
+&#61;item QUEUE
+Integer.  A specific hardware queue to use. Default is 0.
+&#61;item N&#95;QUEUES
+Integer.  Number of hardware queues to use. -1 or default is to use as many
+queues as threads which can end up in this element.
+&#61;item IQUEUE (push mode only)
+Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
+&#61;item BLOCKING (push mode only)
+Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
+&#61;item MAXTHREADS
+Maximum number of threads to use.
+&#61;item BURST
+Number of packets to batch before sending them out.
 * **[ToHost](ToHost)** — sends packets to Linux
 * **[ToHost.u](ToHost.u)** — sends packets to Linux via Universal TUN/TAP device.
 * **[ToHostSniffers](ToHostSniffers)** — sends packets to Linux packet sniffers
@@ -404,12 +386,10 @@ UDP
 GTP
 ---
 
-* **[GTPDecap](GTPDecap)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
-* **[GTPEncap](GTPEncap)** — encapsulates packets in static GPRS Tunneling Protocol header.
-This does not include UDP/IP Encapsulation, but GTP is usually over UDP/IP
-Does not support sequences or GTP-C.
-* **[GTPLookup](GTPLookup)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
-* **[GTPTable](GTPTable)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
+* **[GTPDecap](GTPDecap)**
+* **[GTPEncap](GTPEncap)**
+* **[GTPLookup](GTPLookup)** — Encapsulates packets in their intended GTP return id.
+* **[GTPTable](GTPTable)**
 
 Applications
 ------------
@@ -908,37 +888,7 @@ it passes.
 * **[FromHost.u](FromHost.u)** — interface to /dev/net/tun or ethertap (user-level)
 * **[FromIPSummaryDump](FromIPSummaryDump)** — reads packets from an IP summary dump file
 * **[FromNetFlowSummaryDump](FromNetFlowSummaryDump)** — reads packets from a NetFlow summary file
-* **[FromNetmapDevice](FromNetmapDevice)** — &#61;item DEVNAME
-String.  Device number
-&#61;item QUEUE
-Integer.  A specific hardware queue to use. Default is 0.
-&#61;item N&#95;QUEUES
-Integer.  Number of hardware queues to use. -1 or default is to use all
-available queues, as RSS is probably enabled and packet will come to all RX
-queues. Be noticed that using more than 1 queue per RX thread is useless
-in 99% of cases and you should use ethtool -L &#91;interface&#93; combined N or
-equivalent to ensure that.
-&#61;item PROMISC
-Boolean.  FromNetmapDevice puts the device in promiscuous mode if PROMISC is
-true. The default is false.
-&#61;item BURST
-Unsigned integer. Maximal number of packets that will be processed before
-
-     rescheduling Click default is 32.
-&#61;item MAXTHREADS
-Maximal number of threads that this element will take to read packets from
-
-     the input queue. If unset (or negative) all threads not pinned with a
-     ThreadScheduler element will be shared among FromNetmapDevice elements and
-     other input elements supporting multiqueue (extending QueueDevice)
-&#61;item THREADOFFSET
-Define a number of assignable threads to ignore and do not use. Assignable
-threads are the one on the same numa node than this device (if NUMA is true)
-
-     and not assigned to other elements using StaticThreadSched. Default is
-     to share the threads available on the device's NUMA node equally.
-&#61;item VERBOSE
-Amount of verbosity. If 1, display warnings about potential misconfigurations. If 2, display some informations. Default to 1.
+* **[FromNetmapDevice](FromNetmapDevice)**
 * **[FromNLANRDump](FromNLANRDump)** — reads packets from an NLANR file
 * **[FromRawSocket](FromRawSocket)** — reads raw IP packets from safe raw socket (user-level)
 * **[FromSimDevice.u](FromSimDevice.u)** — reads packets from a simulator device
@@ -966,12 +916,10 @@ for the current router exectuable.
 * **[GridProxy](GridProxy)**
 * **[GridRouteTable](GridRouteTable)** — Run DSDV-like local routing protocol
 * **[GridTxError](GridTxError)** — Reports packet transmission error to Grid logging infrastructure
-* **[GTPDecap](GTPDecap)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
-* **[GTPEncap](GTPEncap)** — encapsulates packets in static GPRS Tunneling Protocol header.
-This does not include UDP/IP Encapsulation, but GTP is usually over UDP/IP
-Does not support sequences or GTP-C.
-* **[GTPLookup](GTPLookup)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
-* **[GTPTable](GTPTable)** — decapsulate the GTP packet and set the GTP TEID in the aggregate annotation
+* **[GTPDecap](GTPDecap)**
+* **[GTPEncap](GTPEncap)**
+* **[GTPLookup](GTPLookup)** — Encapsulates packets in their intended GTP return id.
+* **[GTPTable](GTPTable)**
 * **[HandlerTask](HandlerTask)** — associated with a do-nothing Task
 * **[HashSwitch](HashSwitch)** — classifies packets by hash of contents
 * **[HashTableTest](HashTableTest)** — runs regression tests for HashTable<K, V>
@@ -1137,25 +1085,7 @@ returns the underlying 802.11 packet.
 * **[RawSocket](RawSocket)** — transports raw IP packets via safe raw sockets (user-level)
 * **[RCUTest](RCUTest)** — runs regression tests for click&#95;rcu
 * **[ReadAnno](ReadAnno)** — Pulls annotation from packet and stores it in Packet::anno()
-* **[RecordTimestamp](RecordTimestamp)** — record current timestamp in a vector each time a packet is pushed through this
-element.
-&#61;item COUNTER
-Relies on a specific [NumberPacket](NumberPacket) element to fetch the packet counter.
-Defaults to no COUNTER element.
-&#61;item N
-Size of the vector, defaults to 65536.
-&#61;item OFFSET
-If offset is set, the slot in the vector will be read from packet, assuming that
-the packet was previously being marked using a [NumberPacket](NumberPacket) element.
-If not set or < 0, the vector will be filled in order.
-&#61;item DYNAMIC
-If true, allows to grow the vector on runtime. This is disabled by default because it is not multi thread safe a,d creates a spike in latency that is due to the long time taken to resize. If
-the number of packets reaches a non dynamic [TimestampDiff](TimestampDiff), it will crash.
-&#61;item NET&#95;ORDER
-Writes the number in network order format and returns this number
-acounting for this format.
-If COUNTER is set, it adheres to the settings of that element.
-Otherwise, user can set it. Defaults to false.
+* **[RecordTimestamp](RecordTimestamp)**
 * **[RED](RED)** — drops packets according to RED
 * **[Reframe](Reframe)** — reframes a fragmented stream of packets
 * **[Resize](Resize)** — adjust packet length.
@@ -1251,23 +1181,53 @@ Otherwise, user can set it. Defaults to false.
 * **[TimerTest](TimerTest)** — runs regression tests for Timer
 * **[TimeSortedSched](TimeSortedSched)** — merge sorted packet streams by timestamp
 * **[TimestampAccum](TimestampAccum)** — collects differences in timestamps
-* **[TimestampDiff](TimestampDiff)** — Compute the difference between the recorded timestamp of a packet using
-[RecordTimestamp](RecordTimestamp) and a fresh timestamp. Computations are performed only for
-numbered packets, either by a [NumberPacket](NumberPacket) element or an external entity.
-Arguments:
-&#61;item RECORDER
-Instance of [RecordTimestamp](RecordTimestamp) that provides the initial timestamp.
-&#61;item OFFSET
-Integer. Offset in the packet where the timestamp resides.
-&#61;item N
-Size of the reservoir. Defaults to 0.
-&#61;item MAXDELAY
-Integer. Maximum delay in milliseconds. If a packet exhibits such a delay (or greater),
-the user is notified. Defaults to 1000 ms (1 sec).
+* **[TimestampDiff](TimestampDiff)**
 * **[ToDevice](ToDevice)** — sends packets to network device (Linux kernel)
 * **[ToDevice.u](ToDevice.u)** — sends packets to network device (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
-* **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
+* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
+This element is NOT thread safe. This element supports both push and pull.
+In push mode, it will batch packets up to BURST then sends them. If the
+output rings are full, it will either block until there is some space (if
+
+     BLOCKANT is set) or it will internally queue the packets and finally drops
+     them if there is still not enough space.
+&#61;item DEVNAME
+String Device name
+&#61;item QUEUE
+Integer.  A specific hardware queue to use. Default is 0.
+&#61;item N&#95;QUEUES
+Integer.  Number of hardware queues to use. -1 or default is to use as many
+queues as threads which can end up in this element.
+&#61;item IQUEUE (push mode only)
+Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
+&#61;item BLOCKING (push mode only)
+Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
+&#61;item MAXTHREADS
+Maximum number of threads to use.
+&#61;item BURST
+Number of packets to batch before sending them out.
+* **[ToDPDKDevice](ToDPDKDevice)** — Send packets through a Netmap device, optionnaly specifying a queue number.
+This element is NOT thread safe. This element supports both push and pull.
+In push mode, it will batch packets up to BURST then sends them. If the
+output rings are full, it will either block until there is some space (if
+
+     BLOCKANT is set) or it will internally queue the packets and finally drops
+     them if there is still not enough space.
+&#61;item DEVNAME
+String Device name
+&#61;item QUEUE
+Integer.  A specific hardware queue to use. Default is 0.
+&#61;item N&#95;QUEUES
+Integer.  Number of hardware queues to use. -1 or default is to use as many
+queues as threads which can end up in this element.
+&#61;item IQUEUE (push mode only)
+Unsigned integer Number of packets that we can bufferize if all output rings are full while in push mode
+&#61;item BLOCKING (push mode only)
+Boolean. If true and packets are pushed and the IQUEUE is full, the element will loop until there is space in the output ring, or we'll drop. Default true.
+&#61;item MAXTHREADS
+Maximum number of threads to use.
+&#61;item BURST
+Number of packets to batch before sending them out.
 * **[ToDPDKRing](ToDPDKRing)** — sends packets to a circular ring buffer using DPDK (user-level).
 * **[ToDump](ToDump)** — writes packets to a tcpdump file
 * **[ToHost](ToHost)** — sends packets to Linux

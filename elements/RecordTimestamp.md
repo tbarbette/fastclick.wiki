@@ -5,34 +5,43 @@ NAME
 ----
 
 **RecordTimestamp** — Click element;
-record current timestamp in a vector each time a packet is pushed through this
-element.
-&#61;item COUNTER
-Relies on a specific [NumberPacket](NumberPacket) element to fetch the packet counter.
-Defaults to no COUNTER element.
-&#61;item N
-Size of the vector, defaults to 65536.
-&#61;item OFFSET
-If offset is set, the slot in the vector will be read from packet, assuming that
-the packet was previously being marked using a [NumberPacket](NumberPacket) element.
-If not set or < 0, the vector will be filled in order.
-&#61;item DYNAMIC
-If true, allows to grow the vector on runtime. This is disabled by default because it is not multi thread safe a,d creates a spike in latency that is due to the long time taken to resize. If
-the number of packets reaches a non dynamic [TimestampDiff](TimestampDiff), it will crash.
-&#61;item NET&#95;ORDER
-Writes the number in network order format and returns this number
-acounting for this format.
-If COUNTER is set, it adheres to the settings of that element.
-Otherwise, user can set it. Defaults to false.
+
 
 SYNOPSIS
 --------
 
 RecordTimestamp(&#91;<em>keywords</em> N&#93;)
+<br />
+Record timestamp in memory
 
 <strong>Ports</strong>: 1 input, 1 output<br />
 <strong>Processing</strong>: push<br />
 <strong>Drivers</strong>: userlevel<br />
+
+DESCRIPTION
+-----------
+
+record current timestamp in a vector each time a packet is pushed through this
+element.
+
+* COUNTER —
+Relies on a specific [NumberPacket](NumberPacket) element to fetch the packet counter.
+Defaults to no COUNTER element.
+* N —
+Size of the vector, defaults to 65536.
+* OFFSET —
+If offset is set, the slot in the vector will be read from packet, assuming that
+the packet was previously being marked using a [NumberPacket](NumberPacket) element.
+If not set or < 0, the vector will be filled in order.
+* DYNAMIC —
+If true, allows to grow the vector on runtime. This is disabled by default because it is not multi thread safe a,d creates a spike in latency that is due to the long time taken to resize. If
+the number of packets reaches a non dynamic [TimestampDiff](TimestampDiff), it will crash.
+* NET&#95;ORDER —
+Writes the number in network order format and returns this number
+acounting for this format.
+If COUNTER is set, it adheres to the settings of that element.
+Otherwise, user can set it. Defaults to false.
+
 
 SEE ALSO
 --------
