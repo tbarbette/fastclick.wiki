@@ -1,4 +1,4 @@
-* FastClick : itself, FastClick is an ongoing evolution since the original [ANCS paper](https://orbi.uliege.be/handle/2268/181954). Eg, the research package contains multi-threading whereabouts while the [github projects page](https://github.com/tbarbette/fastclick/projects) contains ongoing ideas.
+* FastClick: FastClick itself is an ever evolving project since the original [ANCS paper](https://orbi.uliege.be/handle/2268/181954). Eg, the research package contains multi-threading whereabouts while the [github projects page](https://github.com/tbarbette/fastclick/projects) contains ongoing ideas.
 
 ## Academic
 * MiddleClick : Available as a FastClick branch, it focuses on providing efficient flow-based service chaining. More to come here.
