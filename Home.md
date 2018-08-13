@@ -4,6 +4,7 @@ General information is providden in the [main repository README.md](https://gith
 
 ## Usage
 * [Elements](Elements)
+* [High-speed I/O](High-speed-IO)
 
 ## Projects and Contributions
 * [Ongoing projects](Projects)
