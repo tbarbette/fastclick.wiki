@@ -9,7 +9,7 @@ General information is providden in the [main repository README.md](https://gith
 * [Ongoing projects](Projects)
 
 ## Internals
-* [Extending FastClick](Extending)
+* [Extending FastClick](Extending-FastClick)
 * [Batching](Batching)
 
 For other documentation, refers to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
