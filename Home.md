@@ -5,8 +5,9 @@ General information is providden in the [main repository README.md](https://gith
 ## Usage
 * [Elements](Elements)
 
-## Project
+## Projects and Contributions
 * [Ongoing projects](Projects)
+* [Contribution](Contribution)
 
 ## Internals
 * [Extending FastClick](Extending-FastClick)
