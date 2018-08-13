@@ -1,4 +1,4 @@
-* **FastClick** is an ever evolving project since the original [ANCS paper](https://orbi.uliege.be/handle/2268/181954). E.g., the research package contains multi-threading whereabouts while the [github projects page](https://github.com/tbarbette/fastclick/projects) contains ongoing ideas.
+* **FastClick** is an ever evolving project since the original [ANCS paper](https://orbi.uliege.be/handle/2268/181954). For example, the research package contains multi-threading whereabouts while the [github projects page](https://github.com/tbarbette/fastclick/projects) contains ongoing ideas.
 
 ## Academic
 * **MiddleClick** is available as a FastClick branch and focuses on providing efficient flow-based service chaining. More to come here.
