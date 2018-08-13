@@ -6,9 +6,9 @@ General information is providden in the [main repository README.md](https://gith
 * [Elements](Elements)
 * [High-speed I/O](High-speed-I-O)
 
-## Projects and Contributions
+## Projects and Community Contributions
 * [Ongoing projects](Projects)
-* [Contribution](Contribution)
+* [Community Contributions](Community-Contributions)
 
 ## Internals
 * [Extending FastClick](Extending-FastClick)
