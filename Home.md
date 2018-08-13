@@ -14,4 +14,4 @@ General information is provided in the [main repository README.md](https://githu
 * [Extending FastClick](Extending-FastClick)
 * [Batching](Batching)
 
-For other documentation, refers to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
+For other documentation, please refer to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
