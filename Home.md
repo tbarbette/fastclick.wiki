@@ -4,7 +4,8 @@ General information is provided in the [main repository README.md](https://githu
 
 ## Usage
 * [Tutorials & Learning Click basics](Tutorial)
-* [Elements](Elements)
+* [Using FastClick for packet generation](PacketGeneration)
+* [Elements documentation](Elements)
 * [High-speed I/O](High-speed-I-O)
 
 ## Projects and Community Contributions
