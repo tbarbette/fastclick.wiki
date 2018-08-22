@@ -3,6 +3,7 @@
 General information is provided in the [main repository README.md](https://github.com/tbarbette/fastclick/README.md)
 
 ## Usage
+* [Tutorials & Learning Click basics](Tutorial)
 * [Elements](Elements)
 * [High-speed I/O](High-speed-I-O)
 
