@@ -19,7 +19,7 @@ TODO
 
 That would display all packets coming from the interface eth0 and forward them through eth1. But let's not get ahead of ourselves. In this tutorial, we will only use virtual devices (host interfaces) so anyone can run these examples without needing multiple real network cards. 
 
-[This link](https://www.bo-yang.net/2015/01/07/click-notes-click-language will provide more informations about the Click language. You may probably to go through this resource at the end of the tutorial.
+[This link](https://www.bo-yang.net/2015/01/07/click-notes-click-language) will provide more informations about the Click language. You may probably to go through this resource at the end of the tutorial.
 
 ## A virtual ping responder
 The first configuration will be one which create a virtual interface in your host, which will respond to pings to some addresses. 
