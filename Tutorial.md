@@ -87,7 +87,7 @@ Now, Click will get the ARP request, answer to it and then you'll see the proper
 IP:   98 | aaaaaaaa aaaa6efd 50e59235 08004500 0054de59 40004001 47850a64 00010a64 00020800 bfb6291e 007d2f30 845b0000 00009a4f 02000000 00001011 12131415 16171819 1a1b1c1d 1e1f2021 22232425 26272829 2a2b2c2d 2e2f3031 32333435 3637
 ```
 
-The website HPD may come very handy to parse packets from this raw data.
+The website [Hex Packet Decoder](https://hpd.gasmi.net/) may come very handy to parse packets from this raw data.
 ![Hex Packet Decoder](https://raw.githubusercontent.com/wiki/tbarbette/fastclick/images/hpd.png)
 
 
