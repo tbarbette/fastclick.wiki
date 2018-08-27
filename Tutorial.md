@@ -2,7 +2,7 @@ This tutorial is an introduction to userlevel FastClick. It does not especially 
 
 # Building FastClick
 Configure and compile FastClick in userlevel mode, with multi-threading enabled.
-```
+```bash
 ./configure --enable-userlevel --disable-linuxmodule --enable-user-multithread
 make
 ```
@@ -16,6 +16,7 @@ Eg, the following configuration file :
 FromDevice(eth0) -> Print -> Queue -> ToDevice(eth1)
 ```
 Would produce an internal graph like this one :
+
 ![Click Graph](https://raw.githubusercontent.com/wiki/tbarbette/fastclick/images/tutorial-00.png)
 
 Elements are piped together using the `->`arrow syntax. Elements can be named using the syntax `name  ::  Element(...)`. The following configuration is identical to the first one  : 
@@ -37,11 +38,11 @@ The following configuration will create a virtual interface, print all packets s
 ```
 Idle -> tap :: KernelTap(10.100.0.1/24, DEVNAME vEth1) -> Print() -> Discard;
 ```
-The Idle element is necessary because Click knows that the KernelTap element may receive packets (that would be sent to your host). If nothing was piped to the tap element, Click would refuse to run because it is most likely a misconfiguration. We therefore pipe the Idle element, that will be ... idle. But Click will see that some element is attached to tap, and therfore be happy.
+The Idle element is necessary because Click knows that the KernelTap element may receive packets (that would be sent to your host). If nothing was piped to the tap element, Click would refuse to run because it is most likely a misconfiguration. We therefore pipe the Idle element, that will be ... idle. But Click will see that some element is attached to tap, and therefore be happier.
 
-To run the configutation, assuming you put the content of the block above in a file named FILE, you can launch :
-```
-sudo bin/click CONFIG
+To run the configutation, assuming you put the content of the block above in a file named CONFIG, you can launch :
+```bash
+> sudo bin/click CONFIG
 ```
 SuperUser is needed to create the TAP device. Click himself does not require root access.
 At this point, you will ptobably see some packets going through. Your host is probably sending DHCP requests, LLDP paquets, etc.
@@ -50,9 +51,10 @@ If you try to ping a host on the subnet of this TAP interface, packets will appe
 ```
 ping 10.100.0.2
 ```
-Will display lines like this one : 
+
+Click will display lines like this one : 
 ```
-> sudo bin/click conf/tutorial/tutorial-01.click 
+> sudo bin/click CONFIG
   90 | 33330000 0016eea6 9cdb3322 86dd6000 00000024 00010000
   54 | 01005e00 0016eea6 9cdb3322 080046c0 00280000 40000102
   90 | 33330000 0016eea6 9cdb3322 86dd6000 00000024 00010000
@@ -77,11 +79,11 @@ c[2] -> Print("IP", -1) -> Discard;
 //Discard non-IP, non-ARP packets
 c[3] -> Discard;
 ```
-This example introduce the Define element. It allows to set some variable that can be used later in the configuration. Variables can be overriden with the command line, making it usefull for prototyping `bin/click CONFIG ip=10.200.0.5`
+This example introduce the Define element. It allows to set some variable that can be used later in the configuration. Variables can be overriden with the command line, making it usefull for prototyping `bin/click CONFIG ip=10.200.0.5`. The Classifier element will emit packets to different outputs (edges of the graph starting from the classifier element) according to some rules passed as parameters. 12/0806 means the 2 bytes 0x0806 at offset 12, which happen to be the ethertype field, 0x0806 being the value for ARP packets. Similarly 20/0001 defines ARP requests while 20/0002 is for ARP responses. 12/0800 is IPv4. All other packets will be sent to the last output. When not specified, the arrow syntax will "branch" output 0 of elements. The syntax `c[2] -> ` will specify that the output number 2 of element named "c" should be piped to the element at the right of the arrow.
 
 Now, Click will get the ARP request, answer to it and then you'll see the proper ICMP echo request. To display the full content of the packet, you may pass `MAXLENGTH -1` to the Print element.
-```
-sudo bin/click CONFIG
+```bash
+> sudo bin/click CONFIG
 IP:   98 | aaaaaaaa aaaa6efd 50e59235 08004500 0054de59 40004001 47850a64 00010a64 00020800 bfb6291e 007d2f30 845b0000 00009a4f 02000000 00001011 12131415 16171819 1a1b1c1d 1e1f2021 22232425 26272829 2a2b2c2d 2e2f3031 32333435 3637
 ```
 
@@ -114,7 +116,7 @@ IP packets now go to Strip, that will remove the Ethernet header. CheckIPHeader 
 ICMP responses are in turn forwarded to ARPQuerier. ARPQuerier emits ARP request to discover the ip address of the specified destination. In this case, ICMPPingResponder forge a request for your host, 10.100.0.1. As it is the first time this IP is seen, the ARP querier will emit a request. Classifier[2] will redirect replies to the special second port of ARPQuerier made to receive responses.
 
 Note that we replace Print with IPPrint. IPPrint gives as a more human-readable input for TCP, ICMP and UDP packets.
-```
+```bash
 > sudo bin/click CONFIG
 1535390884.495460730: 10.100.0.1 > 224.0.0.22: ip-proto-2
 1535390884.593490365: 10.100.0.1.5353 > 224.0.0.251.5353: udp 143
