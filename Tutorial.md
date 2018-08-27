@@ -16,7 +16,7 @@ Eg, the following configuration file :
 FromDevice(eth0) -> Print -> Queue -> ToDevice(eth1)
 ```
 Would produce an internal graph like this one :
-TODO
+![Click Graph](https://raw.githubusercontent.com/wiki/tbarbette/fastclick/images/tutorial-00.png)
 
 Elements are piped together using the `->`arrow syntax. Elements can be named using the syntax `name  ::  Element(...)`. The following configuration is identical to the first one  : 
 
@@ -51,10 +51,20 @@ If you try to ping a host on the subnet of this TAP interface, packets will appe
 ping 10.100.0.2
 ```
 Will display lines like this one : 
-TODO
+```
+> sudo bin/click conf/tutorial/tutorial-01.click 
+  90 | 33330000 0016eea6 9cdb3322 86dd6000 00000024 00010000
+  54 | 01005e00 0016eea6 9cdb3322 080046c0 00280000 40000102
+  90 | 33330000 0016eea6 9cdb3322 86dd6000 00000024 00010000
+  42 | ffffffff ffffeea6 9cdb3322 08060001 08000604 0002eea6
+
+```
 But those packets are not ICMP, they are ARP packets trying to find the MAC address of 10.100.0.2. Therefore our configuration needs to be able to respond to ARP packets before ICMP ones.
 
 ```
+define ($ip 10.100.0.2,
+        $mac aa:aa:aa:aa:aa:aa)
+
 Idle -> tap :: KernelTap(10.100.0.1/24, DEVNAME vEth1) ; 
 tap -> c :: Classifier(12/0806 20/0001, 12/0806 20/0002, 12/0800, -);
 
@@ -63,23 +73,58 @@ c[0] -> ARPResponder( $ip  $mac)  -> tap ;
 //Discard ARP replies for now
 c[1] -> Discard;
 //Print IP packets
-c[2] -> Print -> Discard;
+c[2] -> Print("IP", -1) -> Discard;
+//Discard non-IP, non-ARP packets
+c[3] -> Discard;
 ```
-Now, Click will get the ARP request, answer to it and then you'll see the proper ICMP echo request.
+This example introduce the Define element. It allows to set some variable that can be used later in the configuration. Variables can be overriden with the command line, making it usefull for prototyping `bin/click CONFIG ip=10.200.0.5`
+
+Now, Click will get the ARP request, answer to it and then you'll see the proper ICMP echo request. To display the full content of the packet, you may pass `MAXLENGTH -1` to the Print element.
+```
+sudo bin/click CONFIG
+IP:   98 | aaaaaaaa aaaa6efd 50e59235 08004500 0054de59 40004001 47850a64 00010a64 00020800 bfb6291e 007d2f30 845b0000 00009a4f 02000000 00001011 12131415 16171819 1a1b1c1d 1e1f2021 22232425 26272829 2a2b2c2d 2e2f3031 32333435 3637
+```
+
+The website HPD may come very handy to parse packets from this raw data.
+![Hex Packet Decoder](https://raw.githubusercontent.com/wiki/tbarbette/fastclick/images/hpd.png)
+
 
 Now, let's focus on the ICMP responder.
 ```
+define ($ip 10.100.0.2,
+        $mac aa:aa:aa:aa:aa:aa)
+
 Idle -> tap :: KernelTap(10.100.0.1/24, DEVNAME vEth1) ; 
 tap -> c :: Classifier(12/0806 20/0001, 12/0806 20/0002, 12/0800, -);
 
 //Answer to ARP requests
 c[0] -> ARPResponder( $ip  $mac)  -> tap ;
 //Discard ARP replies for now
-c[1] -> Discard;
-//Print IP packets
-c[2] -> Strip(14) -> CheckIPheader -> ip  :: IPClassifier(proto icmp && icmp type echo, -) ; 
-ip[0] -> ICMPPingResponder -> tap;
+c[1] -> [1]arp :: ARPQuerier($ip, $mac) -> tap;
+
+//Handle pings
+c[2] -> Strip(14) -> CheckIPHeader -> ip  :: IPClassifier(proto icmp && icmp type echo, -); 
+ip[0] -> ICMPPingResponder -> arp -> tap;
 ip[1] -> IPPrint -> Discard;
+
+//Discard non-IP, non-ARP packets
+c[3] -> Discard;
+```
+IP packets now go to Strip, that will remove the Ethernet header. CheckIPHeader will ensure the IP packet is correct and set the annotations of the packets so it is recognised as an IP packet. IPClassifier is a convenient version of Classifier, that allows to use standard names instead of offsets as with Classifier. ICMP echo requests are given to ICMPPingResponder, while other IP packets are passed to IPPrint.
+ICMP responses are in turn forwarded to ARPQuerier. ARPQuerier emits ARP request to discover the ip address of the specified destination. In this case, ICMPPingResponder forge a request for your host, 10.100.0.1. As it is the first time this IP is seen, the ARP querier will emit a request. Classifier[2] will redirect replies to the special second port of ARPQuerier made to receive responses.
+
+Note that we replace Print with IPPrint. IPPrint gives as a more human-readable input for TCP, ICMP and UDP packets.
+```
+> sudo bin/click CONFIG
+1535390884.495460730: 10.100.0.1 > 224.0.0.22: ip-proto-2
+1535390884.593490365: 10.100.0.1.5353 > 224.0.0.251.5353: udp 143
+1535390884.673790291: 10.100.0.1.5353 > 224.0.0.251.5353: udp 94
+[...]
+> ping 10.100.0.2
+PING 10.100.0.2 (10.100.0.2) 56(84) bytes of data.
+64 bytes from 10.100.0.2: icmp_seq=1 ttl=255 time=0.100 ms
+64 bytes from 10.100.0.2: icmp_seq=2 ttl=255 time=0.070 ms
+[...]
 ```
 
-TODO
+This tutorial is to be continued with multi-threading and more evolved examples.
