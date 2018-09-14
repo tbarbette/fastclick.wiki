@@ -15,5 +15,6 @@ General information is provided in the [main repository README.md](https://githu
 ## Internals
 * [Extending FastClick](Extending-FastClick)
 * [Batching](Batching)
+* [Continuous Integration](Continuous-Integration)
 
 For other documentation, please refer to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
