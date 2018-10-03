@@ -3,7 +3,7 @@ Elements
 
 This page lists Click element classes that have manual page documentation.
 
-**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
+**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#research-elements">Research&nbsp;elements</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
 
 **[Alphabetical list](#alphabetical-list)**
 
@@ -53,6 +53,7 @@ Counters
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
 * **[BatchStats](BatchStats)** — keep statistics about batching
 * **[Counter](Counter)** — measures packet count and rate
+* **[CounterMP](CounterMP)**
 * **[CycleCountAccum](CycleCountAccum)** — collects differences in cycle counters
 * **[RoundTripCycleCount](RoundTripCycleCount)** — measures round trip cycles on a push or pull path
 * **[SetCycleCount](SetCycleCount)** — stores cycle count in annotation
@@ -431,8 +432,18 @@ Paint Annotations
 
 * **[CheckPaint](CheckPaint)** — checks packets' paint annotation
 * **[Paint](Paint)** — sets packet paint annotations
+* **[PaintRR](PaintRR)** — sends packet stream to one of the output ports chosen per-packet
 * **[PaintSwitch](PaintSwitch)** — sends packet stream to output chosen per-packet
 * **[PaintTee](PaintTee)** — duplicates packets with given paint annotation
+
+Research elements
+-----------------
+
+* **[CounterAtomic](CounterAtomic)**
+* **[CounterLockMP](CounterLockMP)**
+* **[CounterRCU](CounterRCU)**
+* **[CounterRWMP](CounterRWMP)**
+* **[CounterRxWMP](CounterRxWMP)**
 
 Annotations
 -----------
@@ -773,6 +784,12 @@ acounting for this format. Defaults to false.
 * **[CopyFlowID](CopyFlowID)** — sets UDP/TCP flow ID
 * **[CopyTCPSeq](CopyTCPSeq)** — sets TCP sequence number
 * **[Counter](Counter)** — measures packet count and rate
+* **[CounterAtomic](CounterAtomic)**
+* **[CounterLockMP](CounterLockMP)**
+* **[CounterMP](CounterMP)**
+* **[CounterRCU](CounterRCU)**
+* **[CounterRWMP](CounterRWMP)**
+* **[CounterRxWMP](CounterRxWMP)**
 * **[CounterTest](CounterTest)** — Call read&#95;atomic on the counter in a certain proportion regarding the batch
 it passes.
 * **[CPUQueue](CPUQueue)** — stores packets in FIFO queues.
@@ -992,6 +1009,7 @@ acounting for this format. Defaults to false.
 * **[PacketTest](PacketTest)** — runs regression tests for Packet
 * **[Pad](Pad)** — extend packet length
 * **[Paint](Paint)** — sets packet paint annotations
+* **[PaintRR](PaintRR)** — sends packet stream to one of the output ports chosen per-packet
 * **[PaintSwitch](PaintSwitch)** — sends packet stream to output chosen per-packet
 * **[PaintTee](PaintTee)** — duplicates packets with given paint annotation
 * **[PathSpinlock](PathSpinlock)** — acquires a spinlock, push/pull the packets then release the lock
