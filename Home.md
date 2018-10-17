@@ -7,6 +7,7 @@ General information is provided in the [main repository README.md](https://githu
 * [Using FastClick for traffic generation](FastClick-for-traffic-generation)
 * [Elements documentation](Elements)
 * [High-speed I/O](High-speed-I-O)
+* [Handlers](Handlers)
 
 ## Projects and Community Contributions
 * [Ongoing projects](Projects)
