@@ -1,4 +1,4 @@
-This tutorial is an introduction to userlevel FastClick. It does not especially focus on high-speed. Once accustomed to the usage of FastClick, see [the high-speed I/O page](High-speed-I-O) for high-speed considerations.
+This tutorial is an introduction to userlevel FastClick. It does not especially focus on high-speed and hence is also applicable to good old Click. Once accustomed to the usage of FastClick, see [the high-speed I/O page](High-speed-I-O) for high-speed considerations.
 
 # Building FastClick
 Configure and compile FastClick in userlevel mode, with multi-threading enabled.
@@ -6,7 +6,7 @@ Configure and compile FastClick in userlevel mode, with multi-threading enabled.
 ./configure --enable-userlevel --disable-linuxmodule --enable-user-multithread
 make
 ```
-FastClick will be built in bin/click, `sudo make install` will make it available system-wide.
+FastClick will be built in bin/click, `sudo make install` will make it available system-wide. If you're going to develop in Click, this is not necessarly a good idea as you may have difference in includes.
 
 # Configuration files
 FastClick uses simple configuration files that describe a pipeline of elements packets must follow, more exactly, a graph.
@@ -29,23 +29,23 @@ fd -> p :: Print -> Queue -> td ;
 
 Running Click with those configurations would display all packets coming from the interface eth0 and forward them through eth1. But let's not get ahead of ourselves. In the first part of this tutorial, we will only use virtual devices (host interfaces) so anyone can run these examples without the need for multiple real network cards. 
 
-[This link](https://www.bo-yang.net/2015/01/07/click-notes-click-language) will provide more informations about the Click language. You may want to go through this resource at the end of the tutorial.
+[This link](https://www.bo-yang.net/2015/01/07/click-notes-click-language) will provide more information about the Click language. You may want to go through this resource at the end of the tutorial.
 
 ## A virtual ping responder
-The first configuration will be one which create a virtual interface in your host, which will respond to pings to some addresses. 
+The first configuration will be one which creates a virtual interface in your host, which will respond to pings to some addresses as if a real host was attached in a network "behind" the virtual interface. 
 
 The following configuration will create a virtual interface, print all packets sent from your computer to it, then discard the packets.
 ```
 Idle -> tap :: KernelTap(10.100.0.1/24, DEVNAME vEth1) -> Print() -> Discard;
 ```
-The Idle element is necessary because Click knows that the KernelTap element may receive packets (that would be sent to your host). If nothing was piped to the tap element, Click would refuse to run because it is most likely a misconfiguration. We therefore pipe the Idle element, that will be ... idle. But Click will see that some element is attached to tap, and therefore be happier.
+The Idle element is necessary because Click knows that the KernelTap element may receive packets (that would be sent to your host). If nothing was piped to the tap element, Click would refuse to run because it is most likely a misconfiguration. We, therefore, pipe the Idle element, that will be ... idle. But Click will see that some element is attached to tap, and therefore be happier.
 
-To run the configutation, assuming you put the content of the block above in a file named CONFIG, you can launch :
+To run the configuration, assuming you put the content of the block above in a file named CONFIG, you can launch :
 ```bash
 > sudo bin/click CONFIG
 ```
-SuperUser is needed to create the TAP device. Click himself does not require root access.
-At this point, you will ptobably see some packets going through. Your host is probably sending DHCP requests, LLDP paquets, etc.
+SuperUser is needed to create a TAP device. Click himself does not require root access.
+At this point, you will probably see some packets going through. Your host is probably sending DHCP requests, LLDP packets, etc.
 
 If you try to ping a host on the subnet of this TAP interface, packets will appear in Click. Eg  : 
 ```
@@ -79,7 +79,7 @@ c[2] -> Print("IP", -1) -> Discard;
 //Discard non-IP, non-ARP packets
 c[3] -> Discard;
 ```
-This example introduce the Define element. It allows to set some variable that can be used later in the configuration. Variables can be overriden with the command line, making it usefull for prototyping `bin/click CONFIG ip=10.200.0.5`. The Classifier element will emit packets to different outputs (edges of the graph starting from the classifier element) according to some rules passed as parameters. 12/0806 means the 2 bytes 0x0806 at offset 12, which happen to be the ethertype field, 0x0806 being the value for ARP packets. Similarly 20/0001 defines ARP requests while 20/0002 is for ARP responses. 12/0800 is IPv4. All other packets will be sent to the last output. When not specified, the arrow syntax will "branch" output 0 of elements. The syntax `c[2] -> ` will specify that the output number 2 of element named "c" should be piped to the element at the right of the arrow.
+This example introduces the Define element. It allows setting some variable that can be used later in the configuration. Variables can be overridden with the command line, making it useful for prototyping `bin/click CONFIG ip=10.200.0.5`. The Classifier element will emit packets to different outputs (edges of the graph starting from the classifier element) according to some rules passed as parameters. 12/0806 means the 2 bytes 0x0806 at offset 12, which happen to be the ethertype field, 0x0806 being the value for ARP packets. Similarly, 20/0001 defines ARP requests while 20/0002 is for ARP responses. 12/0800 is IPv4. All other packets will be sent to the last output. When not specified, the arrow syntax will "branch" output 0 of elements. The syntax `c[2] -> ` will specify that the output number 2 of the element named "c" should be piped to the element at the right of the arrow.
 
 Now, Click will get the ARP request, answer to it and then you'll see the proper ICMP echo request. To display the full content of the packet, you may pass `MAXLENGTH -1` to the Print element.
 ```bash
@@ -112,10 +112,10 @@ ip[1] -> IPPrint -> Discard;
 //Discard non-IP, non-ARP packets
 c[3] -> Discard;
 ```
-IP packets now go to Strip, that will remove the Ethernet header. CheckIPHeader will ensure the IP packet is correct and set the annotations of the packets so it is recognised as an IP packet. IPClassifier is a convenient version of Classifier, that allows to use standard names instead of offsets as with Classifier. ICMP echo requests are given to ICMPPingResponder, while other IP packets are passed to IPPrint.
-ICMP responses are in turn forwarded to ARPQuerier. ARPQuerier emits ARP request to discover the ip address of the specified destination. In this case, ICMPPingResponder forge a request for your host, 10.100.0.1. As it is the first time this IP is seen, the ARP querier will emit a request. Classifier[2] will redirect replies to the special second port of ARPQuerier made to receive responses.
+IP packets now go to Strip, that will remove the Ethernet header. CheckIPHeader will ensure the IP packet is correct and set the annotations of the packets so it is recognised as an IP packet. IPClassifier is a convenient version of Classifier, that allows using standard names instead of offsets as with Classifier. ICMP echo requests are given to ICMPPingResponder, while other IP packets are passed to IPPrint.
+ICMP responses are in turn forwarded to ARPQuerier. ARPQuerier emits ARP request to discover the ip address of the specified destination. In this case, ICMPPingResponder forges a request for your host, 10.100.0.1. As it is the first time this IP is seen, the ARP querier will emit a request. Classifier[2] will redirect replies to the special second port of ARPQuerier made to receive responses.
 
-Note that we replace Print with IPPrint. IPPrint gives as a more human-readable input for TCP, ICMP and UDP packets.
+Note that we replace Print with IPPrint. IPPrint gives us a more human-readable input for TCP, ICMP and UDP packets.
 ```bash
 > sudo bin/click CONFIG
 1535390884.495460730: 10.100.0.1 > 224.0.0.22: ip-proto-2
