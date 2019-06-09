@@ -34,7 +34,7 @@ DPDK
 Partial DPDK support is now reverted into vanilla Click (without support for
 batching, auto-thread assignment, thread vector, ...).
 
-Setup your DPDK environment (version 1.6 to 18.08 are supported), then configure with:
+Setup your DPDK environment (version 1.6 to 19.05 are supported), then configure with:
 ```bash
 ./configure --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose CFLAGS="-g -O3" CXXFLAGS="-g -std=gnu++11 -O3" --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-dpdk --enable-batch --with-netmap=no --enable-zerocopy --disable-dpdk-pool --disable-dpdk-packet
 ```
@@ -55,3 +55,8 @@ DPDK only supports full push mode.
 
 As for Netmap `--enable-dpdk-pool` option allows to use only DPDK buffers instead of Click malloc'ed buffers.
 The `--enable-dpdk-packet` option allows to use DPDK packet handling mechanism instead of of Click's Packet object. All Packet function will be changed by wrappers around DPDK's rte\_pktmbuf functions. However this feature while reducing memory footprint do not enhance the performances as Packets objects are recyced in LIFO and stays in cache while every new access to metadata inside the rte\_mbuf produce a cache miss.
+
+DPDK does not support all NICs as it needs a userlevel driver for it. You may try Click with a virtual, software NIC instead:
+```bash
+sudo click --dpdk -c '0x1' -n 4 --vdev 'net_tap,iface=tap0' -- conf/dpdk/dpdk-bounce.click
+```
