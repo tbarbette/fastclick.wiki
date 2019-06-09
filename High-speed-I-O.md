@@ -56,7 +56,13 @@ DPDK only supports full push mode.
 As for Netmap `--enable-dpdk-pool` option allows to use only DPDK buffers instead of Click malloc'ed buffers.
 The `--enable-dpdk-packet` option allows to use DPDK packet handling mechanism instead of of Click's Packet object. All Packet function will be changed by wrappers around DPDK's rte\_pktmbuf functions. However this feature while reducing memory footprint do not enhance the performances as Packets objects are recyced in LIFO and stays in cache while every new access to metadata inside the rte\_mbuf produce a cache miss.
 
-DPDK does not support all NICs as it needs a userlevel driver for it. You may try Click with a virtual, software NIC instead:
+DPDK does not support all NICs as it needs a userlevel driver for it.
+One solution is to use a virtual driver that uses an AF\_PACKET socket, much like PCAP does:
+```bash
+sudo click --dpdk --vdev=eth_af_packet0,iface=eth0,blocksz=4096,framesz=2048,framecnt=512,qpairs=1,qdisc_bypass=0 -- config.click 
+```
+
+You may also try Click with a virtual TAP interface instead:
 ```bash
 sudo click --dpdk -c '0x1' -n 4 --vdev 'net_tap,iface=tap0' -- conf/dpdk/dpdk-bounce.click
 ```
