@@ -4,10 +4,10 @@ General information is provided in the [main repository README.md](https://githu
 
 ## Usage
 * [Tutorials & Learning Click basics](Tutorial)
-* [Using FastClick for traffic generation](FastClick-for-traffic-generation)
+* [How to achieve High-speed I/O](High-speed-I-O)
 * [Elements documentation](Elements)
-* [High-speed I/O](High-speed-I-O)
 * [Handlers](Handlers)
+* [Using FastClick for traffic generation](FastClick-for-traffic-generation)
 
 ## Projects and Community Contributions
 * [Ongoing projects](Projects)
