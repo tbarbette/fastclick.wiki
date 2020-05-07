@@ -54,10 +54,6 @@ Counters
 * **[AverageBatchCounter](AverageBatchCounter)** — keep average statistics about batching since last reset and last tick
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
 * **[BatchStats](BatchStats)** — keep statistics about batching
-handlers
-average : Average batch size
-median : Median batch size
-dump : Print the number of batches for each size seen
 * **[BurstStats](BurstStats)** — keep statistics about bursts, defined as the number of packets from the same flow following each others
 * **[Counter](Counter)** — measures packet count and rate
 * **[CounterFile](CounterFile)** — measures packet count and writes it to file
