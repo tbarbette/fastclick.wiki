@@ -3,7 +3,7 @@ Elements
 
 This page lists Click element classes that have manual page documentation.
 
-**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#research-elements">Research&nbsp;elements</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
+**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#research-elements">Research&nbsp;elements</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#flow">flow</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#paint2">Paint2</a>&nbsp;- <a href="#tunnel">tunnel</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
 
 **[Alphabetical list](#alphabetical-list)**
 
@@ -12,6 +12,8 @@ Basic Sources and Sinks
 
 * **[Discard](Discard)** — drops all packets
 * **[DiscardNoFree](DiscardNoFree)** — drops all packets, but does not free any of them.
+* **[DiscardNoFreeBuffer](DiscardNoFreeBuffer)** — drops all packets, but does not free their buffers. The packet
+descriptor (Packet object) is recycled though.
 * **[Idle](Idle)** — discards packets
 * **[InfiniteSource](InfiniteSource)** — generates packets whenever scheduled
 * **[RandomSource](RandomSource)** — generates random packets whenever scheduled
@@ -52,9 +54,17 @@ Counters
 * **[AverageBatchCounter](AverageBatchCounter)** — keep average statistics about batching since last reset and last tick
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
 * **[BatchStats](BatchStats)** — keep statistics about batching
+handlers
+average : Average batch size
+median : Median batch size
+dump : Print the number of batches for each size seen
+* **[BurstStats](BurstStats)** — keep statistics about bursts, defined as the number of packets from the same flow following each others
 * **[Counter](Counter)** — measures packet count and rate
+* **[CounterFile](CounterFile)** — measures packet count and writes it to file
 * **[CounterMP](CounterMP)**
 * **[CycleCountAccum](CycleCountAccum)** — collects differences in cycle counters
+* **[CycleCountFrom](CycleCountFrom)** — collects differences in cycle counters
+* **[PacketMemStats](PacketMemStats)** — keep statistics about packet memory
 * **[RoundTripCycleCount](RoundTripCycleCount)** — measures round trip cycles on a push or pull path
 * **[SetCycleCount](SetCycleCount)** — stores cycle count in annotation
 
@@ -62,7 +72,7 @@ Timestamps
 ----------
 
 * **[AdjustTimestamp](AdjustTimestamp)** — adjust the time in the packet's timestamp annotation
-* **[RecordTimestamp](RecordTimestamp)**
+* **[RecordTimestamp](RecordTimestamp)** — Record timestamp in memory
 * **[SetTimestamp](SetTimestamp)** — store the time in the packet's timestamp annotation
 * **[SetTimestampDelta](SetTimestampDelta)** — replace packet timestamps with deltas
 * **[StoreTimestamp](StoreTimestamp)** — store packet timestamps in packet data
@@ -71,23 +81,26 @@ Timestamps
 * **[TimeRange](TimeRange)** — monitor range of packet timestamps
 * **[TimeSortedSched](TimeSortedSched)** — merge sorted packet streams by timestamp
 * **[TimestampAccum](TimestampAccum)** — collects differences in timestamps
-* **[TimestampDiff](TimestampDiff)**
+* **[TimestampDiff](TimestampDiff)** — Compute the RTT of packets marked with [RecordTimestamp](RecordTimestamp)
 
 Basic Packet Modification
 -------------------------
 
 * **[Align](Align)** — aligns packet data
 * **[Clipboard](Clipboard)** — copies data from one packet to another
+* **[MoveData](MoveData)** — changes packet data
 * **[Pad](Pad)** — extend packet length
 * **[RandomBitErrors](RandomBitErrors)** — changes packet data with some probability
 * **[Reframe](Reframe)** — reframes a fragmented stream of packets
 * **[Resize](Resize)** — adjust packet length.
+* **[Search](Search)** — Strip the TCP header from front of packets
 * **[StoreData](StoreData)** — changes packet data
 * **[Strip](Strip)** — strips bytes from front of packets
 * **[StripToNetworkHeader](StripToNetworkHeader)** — strips everything preceding network header
 * **[Truncate](Truncate)** — limit packet length
 * **[TruncateIPPayload](TruncateIPPayload)** — limit payload length
 * **[Unstrip](Unstrip)** — unstrips bytes from front of packets
+* **[UnstripAnno](UnstripAnno)** — Unstrip the number of bytes specified by an annotation from front of packets
 
 Packet Storage
 --------------
@@ -95,7 +108,7 @@ Packet Storage
 * **[FrontDropQueue](FrontDropQueue)** — stores packets in drop-from-front FIFO queue
 * **[MixedQueue](MixedQueue)** — stores packets in a FIFO/LIFO queue
 * **[NotifierQueue](NotifierQueue)** — stores packets in a FIFO queue
-* **[Pipeliner](Pipeliner)**
+* **[Pipeliner](Pipeliner)** — Full-push [Queue](Queue)
 * **[Queue](Queue)** — stores packets in a FIFO queue
 * **[QuickNoteQueue](QuickNoteQueue)** — stores packets in a FIFO queue
 * **[SimpleQueue](SimpleQueue)** — stores packets in a FIFO queue
@@ -114,6 +127,7 @@ Packet Scheduling
 * **[DRRSched](DRRSched)** — pulls from inputs with deficit round robin scheduling
 * **[PrioSched](PrioSched)** — pulls from priority-scheduled inputs
 * **[PullSwitch](PullSwitch)** — forwards pull requests to settable input
+* **[RoundRobinMultiSched](RoundRobinMultiSched)** — pulls from round-robin inputs, a given amount of times each input
 * **[RoundRobinSched](RoundRobinSched)** — pulls from round-robin inputs
 * **[RoundRobinUnqueue](RoundRobinUnqueue)** — pull-to-push converter
 * **[SimplePrioSched](SimplePrioSched)** — pulls from priority-scheduled inputs
@@ -161,7 +175,7 @@ Network Devices
 * **[DPDKInfo](DPDKInfo)** — Set DPDK global parameters.
 * **[FromDevice](FromDevice)** — reads packets from network device (Linux kernel)
 * **[FromDevice.u](FromDevice.u)** — reads packets from network device (user-level)
-* **[FromDPDKDevice](FromDPDKDevice)** — reads packets from network device using Intel's DPDK (user-level)
+* **[FromDPDKDevice](FromDPDKDevice)** — reads packets from network device using DPDK (user-level)
 * **[FromDPDKRing](FromDPDKRing)** — reads packets from a circular ring buffer using DPDK (user-level)
 * **[FromNetmapDevice](FromNetmapDevice)**
 * **[FromSimDevice.u](FromSimDevice.u)** — reads packets from a simulator device
@@ -221,6 +235,7 @@ Ethernet
 ARP
 ---
 
+* **[ARPAdvertiser](ARPAdvertiser)** — periodically generates ARP replies using information from an ARP table
 * **[ARPFaker](ARPFaker)** — periodically generates an ARP reply
 * **[ARPPrint](ARPPrint)** — pretty-prints ARP packets a la tcpdump
 * **[ARPQuerier](ARPQuerier)** — encapsulates IP packets in Ethernet headers found via ARP
@@ -256,6 +271,7 @@ IPv4
 * **[MarkIPCE](MarkIPCE)** — sets IP packets' ECN field to Congestion Experienced
 * **[MarkIPHeader](MarkIPHeader)** — sets IP header annotation
 * **[MarkMACHeader](MarkMACHeader)** — sets MAC header annotation
+* **[ResetIPChecksum](ResetIPChecksum)** — sets IP packets' checksums
 * **[SetIPAddress](SetIPAddress)** — sets destination IP address annotations
 * **[SetIPChecksum](SetIPChecksum)** — sets IP packets' checksums
 * **[SetIPDSCP](SetIPDSCP)** — sets IP packets' DSCP fields
@@ -263,8 +279,10 @@ IPv4
 * **[SetRandIPAddress](SetRandIPAddress)** — sets destination IP address annotations randomly
 * **[StoreIPAddress](StoreIPAddress)** — stores IP address in packet
 * **[StripIPHeader](StripIPHeader)** — strips outermost IP header
+* **[StripTransportHeader](StripTransportHeader)** — strips outermost IP header
 * **[UnstripDSRHeader](UnstripDSRHeader)** — restores DSR Header
 * **[UnstripIPHeader](UnstripIPHeader)** — restores outermost IP header
+* **[UnstripTransportHeader](UnstripTransportHeader)** — restores outermost transport header
 
 IPv4 Routing
 ------------
@@ -304,6 +322,7 @@ Network Address Translation
 * **[RoundRobinIPMapper](RoundRobinIPMapper)** — round-robin mapper for [IPRewriter](IPRewriter)
 * **[SourceIPHashMapper](SourceIPHashMapper)** — Source IP Hash mapper for [IPRewriter](IPRewriter)
 * **[TCPRewriter](TCPRewriter)** — rewrites TCP packets' addresses, ports, and sequence numbers
+* **[ThreadIPMapper](ThreadIPMapper)** — thread-based mapper for [IPRewriter](IPRewriter)
 * **[UDPRewriter](UDPRewriter)** — rewrites TCP/UDP packets' addresses and ports
 
 TCP
@@ -317,6 +336,7 @@ TCP
 * **[RFC2507Comp](RFC2507Comp)** — RFC2507 IPv4/TCP header compressor.
 * **[RFC2507Decomp](RFC2507Decomp)** — RFC2507 IPv4/TCP header decompressor.
 * **[SetTCPChecksum](SetTCPChecksum)** — sets TCP packets' checksums
+* **[StripTCPHeader](StripTCPHeader)** — [Strip](Strip) the TCP header from the front of packets
 * **[TCPAck](TCPAck)** — acknowledge TCP packets
 * **[TCPBuffer](TCPBuffer)** — buffer TCP packets
 * **[TCPConn](TCPConn)** — manage tcp connections
@@ -326,6 +346,7 @@ TCP
 * **[TCPReflector](TCPReflector)** — pretend to be a TCP server
 * **[TCPReflector](TCPReflector)** — pretend to be a TCP server
 * **[ToyTCP](ToyTCP)**
+* **[UnstripTCPHeader](UnstripTCPHeader)** — restores outermost TCP header
 
 UDP
 ---
@@ -508,10 +529,12 @@ Regression Tests
 * **[CounterTest](CounterTest)** — Call read&#95;atomic on the counter in a certain proportion regarding the batch
 it passes.
 * **[CryptoTest](CryptoTest)** — runs regression tests for cryptography functions
+* **[DDIOTune](DDIOTune)** — Tune the DDIO capacity based on the input number of ways.
 * **[DequeTest](DequeTest)** — runs regression tests for Deque
 * **[ErrorTest](ErrorTest)** — runs regression tests for error handling
 * **[FunctionTest](FunctionTest)** — runs regression tests for other Click functions
 * **[HandlerTask](HandlerTask)** — associated with a do-nothing Task
+* **[HashTableMPTest](HashTableMPTest)** — runs regression tests for HashTable<K, V>
 * **[HashTableTest](HashTableTest)** — runs regression tests for HashTable<K, V>
 * **[HeapTest](HeapTest)** — runs regression tests for heap functions
 * **[JsonTest](JsonTest)** — runs regression tests for Json
@@ -528,13 +551,22 @@ it passes.
 * **[RCUTest](RCUTest)** — runs regression tests for click&#95;rcu
 * **[SchedOrderTest](SchedOrderTest)** — remembers scheduling order
 * **[SortTest](SortTest)** — runs regression tests for click&#95;qsort
+* **[StringTest](StringTest)** — runs regression tests for String
 * **[TaskThreadTest](TaskThreadTest)** — runs Task stress test
 * **[TimerTest](TimerTest)** — runs regression tests for Timer
 * **[TokenBucketTest](TokenBucketTest)** — runs regression tests for token bucket
 * **[UpstreamNotifier](UpstreamNotifier)** — null element with an upstream notifier
 * **[VectorTest](VectorTest)** — runs regression tests for Vector
-* **[WorkPackage](WorkPackage)** — Call read&#95;atomic on the counter in a certain proportion regarding the batch
-it passes.
+* **[WorkPackage](WorkPackage)** — Compute a random number for a certain amount of W time, and makes N accesses to
+
+flow
+----
+
+* **[FlowCounter](FlowCounter)** — Element that counts the number of active flow
+* **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
+* **[FlowIPLoadBalancer](FlowIPLoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
+* **[FlowIPLoadBalancerReverse](FlowIPLoadBalancerReverse)** — Reverse side for FlowIPLoadBalancerReverse.
+* **[IPLoadBalancer](IPLoadBalancer)** — TCP&#38;UDP load-balancer, without SNAT
 
 Grid
 ----
@@ -601,6 +633,17 @@ for the current router exectuable.
 * **[ThresholdMetric](ThresholdMetric)**
 * **[UpdateGridRoutes](UpdateGridRoutes)** (deprecated) — Run DSDV-like local routing protocol.
 * **[YarvisMetric](YarvisMetric)**
+
+Paint2
+------
+
+* **[Paint2](Paint2)** — sets packet Paint2 annotations
+
+tunnel
+------
+
+* **[ERSPANDecap](ERSPANDecap)** — decapsulate the ERSPAN packet and set the SPAN ID in the aggregate annotation,
+and the timestamp if defined in the timestamp anno
 
 Wifi
 ----
@@ -680,6 +723,7 @@ Set an offset to write the data. Default to 40.
 &#61;item NET&#95;ORDER
 Writes the number in network order format and returns this number
 acounting for this format. Defaults to false.
+* **[DPDKDeviceClock](DPDKDeviceClock)** — Use DPDK device to get time
 * **[EnsureDPDKBuffer](EnsureDPDKBuffer)**
 * **[EnsureHeadroom](EnsureHeadroom)**
 * **[EnsureNetmapBuffer](EnsureNetmapBuffer)**
@@ -720,6 +764,7 @@ Alphabetical list
 * **[AlignmentInfo](AlignmentInfo)** — specifies alignment information
 * **[AnnotationInfo](AnnotationInfo)** — Define names for packet annotations.
 * **[AnonymizeIPAddr](AnonymizeIPAddr)** — anonymizes top-level IP addresses in passing packets
+* **[ARPAdvertiser](ARPAdvertiser)** — periodically generates ARP replies using information from an ARP table
 * **[ARPFaker](ARPFaker)** — periodically generates an ARP reply
 * **[ARPPrint](ARPPrint)** — pretty-prints ARP packets a la tcpdump
 * **[ARPQuerier](ARPQuerier)** — encapsulates IP packets in Ethernet headers found via ARP
@@ -752,6 +797,7 @@ Alphabetical list
 * **[BottleneckMetric](BottleneckMetric)**
 * **[BufferConverter](BufferConverter)** — converts TCP packets to/from buffers through handlers
 * **[Burster](Burster)** — pull-to-push converter
+* **[BurstStats](BurstStats)** — keep statistics about bursts, defined as the number of packets from the same flow following each others
 * **[Bypass](Bypass)** — sends packet stream through optional bypass with zero overhead
 * **[ChangeUID](ChangeUID)** — relinquish root privilege
 * **[ChatterSocket](ChatterSocket)** — reports chatter messages to connected sockets
@@ -785,6 +831,7 @@ acounting for this format. Defaults to false.
 * **[CopyTCPSeq](CopyTCPSeq)** — sets TCP sequence number
 * **[Counter](Counter)** — measures packet count and rate
 * **[CounterAtomic](CounterAtomic)**
+* **[CounterFile](CounterFile)** — measures packet count and writes it to file
 * **[CounterLockMP](CounterLockMP)**
 * **[CounterMP](CounterMP)**
 * **[CounterRCU](CounterRCU)**
@@ -796,6 +843,8 @@ it passes.
 * **[CPUSwitch](CPUSwitch)** — classifies packets by cpu
 * **[CryptoTest](CryptoTest)** — runs regression tests for cryptography functions
 * **[CycleCountAccum](CycleCountAccum)** — collects differences in cycle counters
+* **[CycleCountFrom](CycleCountFrom)** — collects differences in cycle counters
+* **[DDIOTune](DDIOTune)** — Tune the DDIO capacity based on the input number of ways.
 * **[DecIP6HLIM](DecIP6HLIM)**
 * **[DecIPTTL](DecIPTTL)** — decrements IP time-to-live, drops dead packets
 * **[DelayShaper](DelayShaper)** — shapes traffic to meet delay requirements
@@ -804,6 +853,9 @@ it passes.
 * **[DirectIPLookup](DirectIPLookup)** — IP routing lookup using direct-indexed tables
 * **[Discard](Discard)** — drops all packets
 * **[DiscardNoFree](DiscardNoFree)** — drops all packets, but does not free any of them.
+* **[DiscardNoFreeBuffer](DiscardNoFreeBuffer)** — drops all packets, but does not free their buffers. The packet
+descriptor (Packet object) is recycled though.
+* **[DPDKDeviceClock](DPDKDeviceClock)** — Use DPDK device to get time
 * **[DPDKInfo](DPDKInfo)** — Set DPDK global parameters.
 * **[DriverManager](DriverManager)** — a [Script](Script) that manages driver stop events
 * **[DropBroadcasts](DropBroadcasts)** — drops link-level broadcast and multicast packets
@@ -820,6 +872,8 @@ it passes.
 * **[EraseIPPayload](EraseIPPayload)** — erases IP packet payload
 * **[Error](Error)** — always fails
 * **[ErrorTest](ErrorTest)** — runs regression tests for error handling
+* **[ERSPANDecap](ERSPANDecap)** — decapsulate the ERSPAN packet and set the SPAN ID in the aggregate annotation,
+and the timestamp if defined in the timestamp anno
 * **[EstimateRouterRegion](EstimateRouterRegion)**
 * **[EtherCount](EtherCount)** — Track  each ethernet source.
 * **[EtherEncap](EtherEncap)** — encapsulates packets in Ethernet header
@@ -847,7 +901,11 @@ it passes.
 * **[FixIPSrc](FixIPSrc)** — sets IP source field if requested by annotation
 * **[FixSrcLoc](FixSrcLoc)**
 * **[FloodingLocQuerier](FloodingLocQuerier)** — Sets Grid Destination location by running a flooding query protocol
+* **[FlowCounter](FlowCounter)** — Element that counts the number of active flow
+* **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
 * **[FlowInfo](FlowInfo)** — specifies flow codes
+* **[FlowIPLoadBalancer](FlowIPLoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
+* **[FlowIPLoadBalancerReverse](FlowIPLoadBalancerReverse)** — Reverse side for FlowIPLoadBalancerReverse.
 * **[ForceICMP](ForceICMP)** — sets ICMP checksum
 * **[ForceIP](ForceIP)** — Fixes fields to make packets into legal IP packets.
 * **[ForceTCP](ForceTCP)** — sets TCP packet fields
@@ -856,7 +914,7 @@ it passes.
 * **[FromDAGDump](FromDAGDump)** — reads packets from a DAG/ERF file
 * **[FromDevice](FromDevice)** — reads packets from network device (Linux kernel)
 * **[FromDevice.u](FromDevice.u)** — reads packets from network device (user-level)
-* **[FromDPDKDevice](FromDPDKDevice)** — reads packets from network device using Intel's DPDK (user-level)
+* **[FromDPDKDevice](FromDPDKDevice)** — reads packets from network device using DPDK (user-level)
 * **[FromDPDKRing](FromDPDKRing)** — reads packets from a circular ring buffer using DPDK (user-level)
 * **[FromDump](FromDump)** — reads packets from a tcpdump file
 * **[FromHost](FromHost)** — reads packets from Linux
@@ -897,6 +955,7 @@ for the current router exectuable.
 * **[GTPTable](GTPTable)**
 * **[HandlerTask](HandlerTask)** — associated with a do-nothing Task
 * **[HashSwitch](HashSwitch)** — classifies packets by hash of contents
+* **[HashTableMPTest](HashTableMPTest)** — runs regression tests for HashTable<K, V>
 * **[HashTableTest](HashTableTest)** — runs regression tests for HashTable<K, V>
 * **[HeapTest](HeapTest)** — runs regression tests for heap functions
 * **[HopcountMetric](HopcountMetric)**
@@ -930,6 +989,7 @@ for the current router exectuable.
 * **[IPFragmenter](IPFragmenter)** — fragments large IP packets
 * **[IPGWOptions](IPGWOptions)** — processes router IP options
 * **[IPInputCombo](IPInputCombo)** — input combo for IP routing
+* **[IPLoadBalancer](IPLoadBalancer)** — TCP&#38;UDP load-balancer, without SNAT
 * **[IPMirror](IPMirror)** — swaps IP source and destination
 * **[IPNameInfo](IPNameInfo)** — stores name information about IP packets
 * **[IPOutputCombo](IPOutputCombo)** — output combo for IP routing
@@ -985,6 +1045,7 @@ for other elements
 * **[Meter](Meter)** — classifies packet stream by rate (pkt/s)
 * **[MixedQueue](MixedQueue)** — stores packets in a FIFO/LIFO queue
 * **[MonitoringReportSocket](MonitoringReportSocket)** — a socket transport (user-level)
+* **[MoveData](MoveData)** — changes packet data
 * **[MovementSimulator](MovementSimulator)**
 * **[MSQueue](MSQueue)** (deprecated) — stores packets in a FIFO queue
 * **[MTDieTest](MTDieTest)** — Runs regression tests for router stopping in multithreaded Click.
@@ -1005,17 +1066,19 @@ acounting for this format. Defaults to false.
 * **[OpenAuthResponder](OpenAuthResponder)** — Respond to 802.11 open authentication requests.
 * **[PacketLogger](PacketLogger)** — Log packets for later dumping/analysis.
 * **[PacketLogger2](PacketLogger2)** — Log packets for later dumping/analysis.
+* **[PacketMemStats](PacketMemStats)** — keep statistics about packet memory
 * **[PacketStore](PacketStore)** — Log transmit feedback stats for later analysis.
 * **[PacketTest](PacketTest)** — runs regression tests for Packet
 * **[Pad](Pad)** — extend packet length
 * **[Paint](Paint)** — sets packet paint annotations
+* **[Paint2](Paint2)** — sets packet Paint2 annotations
 * **[PaintRR](PaintRR)** — sends packet stream to one of the output ports chosen per-packet
 * **[PaintSwitch](PaintSwitch)** — sends packet stream to output chosen per-packet
 * **[PaintTee](PaintTee)** — duplicates packets with given paint annotation
 * **[PathSpinlock](PathSpinlock)** — acquires a spinlock, push/pull the packets then release the lock
 * **[PEP](PEP)** — runs the Grid Position Estimation Protocol
 * **[PingPong](PingPong)**
-* **[Pipeliner](Pipeliner)**
+* **[Pipeliner](Pipeliner)** — Full-push [Queue](Queue)
 * **[PollDevice](PollDevice)** — polls packets from network device (kernel)
 * **[PortInfo](PortInfo)** — stores named TCP/UDP port information
 * **[Print](Print)** — prints packet contents
@@ -1061,14 +1124,16 @@ returns the underlying 802.11 packet.
 * **[RawSocket](RawSocket)** — transports raw IP packets via safe raw sockets (user-level)
 * **[RCUTest](RCUTest)** — runs regression tests for click&#95;rcu
 * **[ReadAnno](ReadAnno)** — Pulls annotation from packet and stores it in Packet::anno()
-* **[RecordTimestamp](RecordTimestamp)**
+* **[RecordTimestamp](RecordTimestamp)** — Record timestamp in memory
 * **[RED](RED)** — drops packets according to RED
 * **[Reframe](Reframe)** — reframes a fragmented stream of packets
+* **[ResetIPChecksum](ResetIPChecksum)** — sets IP packets' checksums
 * **[Resize](Resize)** — adjust packet length.
 * **[RFC2507Comp](RFC2507Comp)** — RFC2507 IPv4/TCP header compressor.
 * **[RFC2507Decomp](RFC2507Decomp)** — RFC2507 IPv4/TCP header decompressor.
 * **[RIPSend](RIPSend)** — periodically generates specified RIP II packet
 * **[RoundRobinIPMapper](RoundRobinIPMapper)** — round-robin mapper for [IPRewriter](IPRewriter)
+* **[RoundRobinMultiSched](RoundRobinMultiSched)** — pulls from round-robin inputs, a given amount of times each input
 * **[RoundRobinSched](RoundRobinSched)** — pulls from round-robin inputs
 * **[RoundRobinSwitch](RoundRobinSwitch)** — sends packets to round-robin outputs
 * **[RoundRobinUnqueue](RoundRobinUnqueue)** — pull-to-push converter
@@ -1078,6 +1143,7 @@ returns the underlying 802.11 packet.
 * **[ScheduleInfo](ScheduleInfo)** — specifies scheduling parameters
 * **[ScheduleLinux](ScheduleLinux)** — returns to Linux scheduler
 * **[Script](Script)** — script a Click router configuration
+* **[Search](Search)** — Strip the TCP header from front of packets
 * **[SendGridHello](SendGridHello)**
 * **[SendGridLRHello](SendGridLRHello)**
 * **[SetAnnoByte](SetAnnoByte)** — sets packet user annotations
@@ -1128,11 +1194,14 @@ returns the underlying 802.11 packet.
 * **[StoreUDPTimeSeqRecord](StoreUDPTimeSeqRecord)**
 * **[StrideSched](StrideSched)** — pulls from stride-scheduled inputs
 * **[StrideSwitch](StrideSwitch)** — sends packets to stride-scheduled outputs
+* **[StringTest](StringTest)** — runs regression tests for String
 * **[Strip](Strip)** — strips bytes from front of packets
 * **[StripDSRHeader](StripDSRHeader)** — strips DSR header, saves offset to VLAN&#95;ANNO
 * **[StripEtherVLANHeader](StripEtherVLANHeader)** — strips 802.1Q VLAN Ethernet header
 * **[StripIPHeader](StripIPHeader)** — strips outermost IP header
+* **[StripTCPHeader](StripTCPHeader)** — [Strip](Strip) the TCP header from the front of packets
 * **[StripToNetworkHeader](StripToNetworkHeader)** — strips everything preceding network header
+* **[StripTransportHeader](StripTransportHeader)** — strips outermost IP header
 * **[Suppressor](Suppressor)** — passes packets unchanged, optionally dropping some input ports
 * **[Switch](Switch)** — sends packet stream to settable output
 * **[TaskThreadTest](TaskThreadTest)** — runs Task stress test
@@ -1146,6 +1215,7 @@ returns the underlying 802.11 packet.
 * **[TCPReflector](TCPReflector)** — pretend to be a TCP server
 * **[TCPRewriter](TCPRewriter)** — rewrites TCP packets' addresses, ports, and sequence numbers
 * **[Tee](Tee)** — duplicates packets
+* **[ThreadIPMapper](ThreadIPMapper)** — thread-based mapper for [IPRewriter](IPRewriter)
 * **[ThreadMonitor](ThreadMonitor)** — print out thread status
 * **[ThreadSafeQueue](ThreadSafeQueue)** — stores packets in a FIFO queue
 * **[ThresholdMetric](ThresholdMetric)**
@@ -1157,7 +1227,7 @@ returns the underlying 802.11 packet.
 * **[TimerTest](TimerTest)** — runs regression tests for Timer
 * **[TimeSortedSched](TimeSortedSched)** — merge sorted packet streams by timestamp
 * **[TimestampAccum](TimestampAccum)** — collects differences in timestamps
-* **[TimestampDiff](TimestampDiff)**
+* **[TimestampDiff](TimestampDiff)** — Compute the RTT of packets marked with [RecordTimestamp](RecordTimestamp)
 * **[ToDevice](ToDevice)** — sends packets to network device (Linux kernel)
 * **[ToDevice.u](ToDevice.u)** — sends packets to network device (user-level)
 * **[ToDPDKDevice](ToDPDKDevice)** — sends packets to network device using Intel's DPDK (user-level)
@@ -1186,8 +1256,11 @@ returns the underlying 802.11 packet.
 * **[Unqueue](Unqueue)** — pull-to-push converter
 * **[Unqueue2](Unqueue2)** (deprecated) — pull-to-push converter
 * **[Unstrip](Unstrip)** — unstrips bytes from front of packets
+* **[UnstripAnno](UnstripAnno)** — Unstrip the number of bytes specified by an annotation from front of packets
 * **[UnstripDSRHeader](UnstripDSRHeader)** — restores DSR Header
 * **[UnstripIPHeader](UnstripIPHeader)** — restores outermost IP header
+* **[UnstripTCPHeader](UnstripTCPHeader)** — restores outermost TCP header
+* **[UnstripTransportHeader](UnstripTransportHeader)** — restores outermost transport header
 * **[UpdateGridRoutes](UpdateGridRoutes)** (deprecated) — Run DSDV-like local routing protocol.
 * **[UpstreamNotifier](UpstreamNotifier)** — null element with an upstream notifier
 * **[VectorTest](VectorTest)** — runs regression tests for Vector
@@ -1203,7 +1276,6 @@ returns the underlying 802.11 packet.
 * **[WifiFragment](WifiFragment)** — Reassembles 802.11 fragments.
 * **[WifiSeq](WifiSeq)** — Sets the 802.11 sequence number in a packet.
 * **[WirelessInfo](WirelessInfo)** — Tracks 802.11 configuration information (ssid, etc).
-* **[WorkPackage](WorkPackage)** — Call read&#95;atomic on the counter in a certain proportion regarding the batch
-it passes.
+* **[WorkPackage](WorkPackage)** — Compute a random number for a certain amount of W time, and makes N accesses to
 * **[YarvisMetric](YarvisMetric)**
 
