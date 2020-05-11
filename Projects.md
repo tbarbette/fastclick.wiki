@@ -15,6 +15,8 @@ In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/
 
 * **[Cheetah](https://github.com/cheetahlb/)** is a load-balancer presented at NSDI'20. Cheetah is a new load balancer that solves the challenge of remembering which connection was sent to which server without the traditional trade off between uniform load balancing and efficiency. Cheetah is up to 5 times faster than stateful load balancers and can support advanced balancing mechanisms that reduce the flow completion time by a factor of 2 to 3x without breaking connections, even while adding and removing servers.
 
+* **[ddio-bench](https://github.com/aliireza/ddio-bench)** uses FastClick and Metron to measure the performance Data Direct I/O (DDIO) technology in different scenarios.
+
 ## Academic work using FastClick only as a point of comparison
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
 
