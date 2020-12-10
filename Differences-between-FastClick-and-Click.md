@@ -9,6 +9,8 @@
 * The flow subsystem that comes from MiddleClick and allow to use many classification algorithm for new improved NAT, Load Balancers, DPI engine (HyperScan, SSE4 string search), Statistics tracking, etc 
 * Many new elements
 * Many elements made thread-safe and batch-native
+* A lot of locking and multithreading facilities in multithread.hh, and a thread-safe HashTable in hashtablemp.hh (but it was tested for x86 only)
+* If TSCClock is placed in the configuration, time calls will use the TSC directly from userlevel and will not use the much slower vDSO.
 
 ## Default compilation options
 * By defaults FastClick compiles with userlevel multithread. You still have to explicitely *--enable-dpdk* if you want fast I/O with DPDK (you do)  
