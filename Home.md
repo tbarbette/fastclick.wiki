@@ -18,6 +18,6 @@ General information is provided in the [main repository README.md](https://githu
 * [Batching](Batching)
 * [Continuous Integration and testing suite](Continuous-Integration)
 * [Create your own element](Create-your-own-element)
-* [Differences between FastClick and Click]()
+* [Differences between FastClick and Click](Differences-between-FastClick-and-Click)
 
 For other documentation, please refer to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
