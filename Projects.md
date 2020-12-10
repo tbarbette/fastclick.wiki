@@ -17,6 +17,10 @@ In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/
 
 * **[ddio-bench](https://github.com/aliireza/ddio-bench)** uses FastClick and Metron to measure the performance Data Direct I/O (DDIO) technology in different scenarios.
 
+* **[CrossRSS](https://www.tombarbette.be/crossrss/)** uses FastClick for its simulations.
+
+* **[PacketMill](https://people.kth.se/~farshin/documents/packetmill-asplos21-extended_abstract.pdf)** due to appear at ASPLOS'21 is boosting performance of network packet processing frameworks by melting the driver and the pipeline together.
+
 ## Academic work using FastClick only as a point of comparison
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
 
