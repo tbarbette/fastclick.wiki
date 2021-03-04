@@ -8,6 +8,7 @@ General information is provided in the [main repository README.md](https://githu
 * [Elements documentation](Elements)
 * [Handlers](Handlers)
 * [Using FastClick for traffic generation](FastClick-for-traffic-generation)
+* [Visualisation of Click graphs](https://github.com/tbarbette/fastclick/wiki/Visualisation-of-Click-graphs)
 
 ## Projects and Community Contributions
 * [Ongoing projects](Projects)
