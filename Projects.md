@@ -19,7 +19,7 @@ In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/
 
 * **[CrossRSS](https://www.tombarbette.be/crossrss/)** uses FastClick for its simulations.
 
-* **[PacketMill](https://people.kth.se/~farshin/documents/packetmill-asplos21-extended_abstract.pdf)** due to appear at ASPLOS'21 is boosting performance of network packet processing frameworks by melting the driver and the pipeline together.
+* **[PacketMill](https://packetmill.io/)** is presented at ASPLOS'21. It boosts the performance of network packet processing frameworks by melting the driver and the pipeline together.
 
 ## Academic work using FastClick only as a point of comparison
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
