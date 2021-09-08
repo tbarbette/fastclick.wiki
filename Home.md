@@ -3,11 +3,11 @@
 General information is provided in the [main repository README.md](https://github.com/tbarbette/fastclick/README.md)
 
 ## Usage
-* [Tutorials & Learning Click basics](Tutorial)
-* [How to achieve High-speed I/O](High-speed-I-O)
-* [Elements documentation](Elements)
-* [Handlers](Handlers)
-* [Using FastClick for traffic generation](FastClick-for-traffic-generation)
+* [Tutorials & Learning Click **basics**](Tutorial)
+* [How to achieve **High-speed I/O**](High-speed-I-O)
+* [**Elements** documentation](Elements)
+* [How to access **handlers**](Handlers)
+* [Using FastClick for **traffic generation**](FastClick-for-traffic-generation)
 * [Visualisation of Click graphs](https://github.com/tbarbette/fastclick/wiki/Visualisation-of-Click-graphs)
 
 ## Projects and Community Contributions
