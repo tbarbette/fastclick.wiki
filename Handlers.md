@@ -9,7 +9,11 @@ In the apps folder
 In the apps folder
 ## netcat, or direct TCP query
 Simply connect to the selected port with nc, and type HELP to see commands.
-Type commands such as "READ list" to list elements, READ element.handler to read the handler named "handler" of element named "element", or WRITE element.handler YYY to write the value YYY.
+Type commands such as 
+  * `READ list` to list elements
+  * `READ element.handlers` to list the handlers of the element named element
+  * `READ element.handler` to read the handler named "handler" of element named "element"
+  * `WRITE element.handler YYY` to write the value YYY.
 
 # HTTPServer
 If you configured and compiled Click with libmicrohttpd-dev installed, the HTTPServer element will be automatically available. You can then use your navigator to browse the elements and the handlers.
