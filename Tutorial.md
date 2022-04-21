@@ -31,6 +31,17 @@ Running Click with those configurations would display all packets coming from th
 
 [This link](https://www.bo-yang.net/2015/01/07/click-notes-click-language) will provide more information about the Click language. You may want to go through this resource at the end of the tutorial.
 
+# Launching click
+
+Assuming you wrote one of the configuration above in a file named "router.click", you can launch Click with : 
+```
+> bin/click router.click
+``` 
+You can also directly launch click with the configuration given as a string:
+```
+> bin/click -e "FromDevice(eth0) -> Print -> Queue -> ToDevice(eth1)"
+```
+
 ## A virtual ping responder
 The first configuration will be one which creates a virtual interface in your host, which will respond to pings to some addresses as if a real host was attached in a network "behind" the virtual interface. 
 
