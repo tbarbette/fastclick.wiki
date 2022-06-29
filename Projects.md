@@ -15,7 +15,7 @@ In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/
 
 * **[Cheetah](https://github.com/cheetahlb/)** is a load-balancer presented at NSDI'20. Cheetah is a new load balancer that solves the challenge of remembering which connection was sent to which server without the traditional trade off between uniform load balancing and efficiency. Cheetah is up to 5 times faster than stateful load balancers and can support advanced balancing mechanisms that reduce the flow completion time by a factor of 2 to 3x without breaking connections, even while adding and removing servers.
 
-* **[ddio-bench](https://github.com/aliireza/ddio-bench)** uses FastClick and Metron to measure the performance Data Direct I/O (DDIO) technology in different scenarios.
+* **[ddio-bench](https://github.com/aliireza/ddio-bench)** uses FastClick and Metron to measure the performance Data Direct I/O (DDIO) technology in different scenarios. The [paper](https://www.usenix.org/conference/atc20/presentation/farshin).
 
 * **[CrossRSS](https://www.tombarbette.be/crossrss/)** uses FastClick for its simulations.
 
@@ -35,9 +35,10 @@ In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
 
 * [Comparing the performance of state-of-the-art software switches for NFV](https://www.researchgate.net/profile/Tianzhu_Zhang6/publication/337775257_Comparing_the_performance_of_state-of-the-art_software_switches_for_NFV/links/5dec0f4f299bf10bc3495146/Comparing-the-performance-of-state-of-the-art-software-switches-for-NFV.pdf) compares FastClick with others frameworks such as VPP and BESS. VPP shows generally lower performance. BESS is generally performing faster, but also has less features. This difference is now compensated by PacketMill's improvement.
+
 * [OpenPATH](https://www.sciencedirect.com/science/article/pii/S1084804521002022?via%3Dihub) is a service chaining framework that analyses dependencies between NF to enable parallelism. It compares with VPP, BESS and FastClick and performs better as it uses a different I/O virtualization mechanism, likely orthogonal to the performance of NFs themselves.
-* [mmb](https://arxiv.org/pdf/1904.11277.pdf) is an arxiv paper which compares to FastClick here and there as part of the evaluation of their technique to build a stateless and stateful matching algorithm. Forwarding performance are similar. The firewall is performing worst because of the algorithm used in Click is an LPM as stated in 4.3.2 and authors actually use a 5-tuple match which is a very different, much more limited kind of matching. So the performance is not really linked to FastClick's technologies. Authors should have reimplemented a firewall as they did for XDP for a fair comparison.
-Similarly, the stateful matching is supplementary to the firewall, and is slowed down by it by an unknown factor. Recent work on FlowIPManager+FlowIPNAT will allow "thread-safe" and much more efficient multi-threading than IPRewriter. Though, using per-thread NAT is still a better approach, allowed by recent NICs as they can ensure returning packets go on the right core (symmetric 2-tuple RSS or port range classification).
+
+* [mmb](https://arxiv.org/pdf/1904.11277.pdf) is an arxiv paper which compares to FastClick here and there as part of the evaluation of their technique to build a stateless and stateful matching algorithm. Forwarding performance are similar. The firewall is performing worst because of the algorithm used in Click is an LPM as stated in 4.3.2 and authors actually use a 5-tuple match which is a very different, much more limited kind of matching. Recent work on FlowIPManager+FlowIPNAT enables "thread-safe" and much more efficient multi-threading than IPRewriter. Though, using per-thread NAT is still a better approach, allowed by recent NICs as they can ensure returning packets go on the right core (symmetric 2-tuple RSS or port range classification).
 
 ## Complete citation list
 The complete publication list mentioning FastClick can be found at [google scholar's FastClick citations](https://scholar.google.be/scholar?cites=7779603294942528195)
