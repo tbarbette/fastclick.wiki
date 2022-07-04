@@ -25,6 +25,11 @@ This configuration is similar to the previous one but is dual-sided, both ports 
 The tester-l2-dual-loop.click ([online](https://github.com/tbarbette/fastclick/blob/master/conf/pktgen/tester-l2-dual-loop.click)) configuration is similar to the dual version, but repeats the test for every packet length from 60 bytes to 1500. While this is interesting to learn the power of the Script element, you should use another tool such as [NPF](https://github.com/tbarbette/npf/) to repeat your experiment multiple times for multiple whatever parameters (such as packet size which is only one important one), compute average, median, stderr, etc...
 
 
+# Multi-thread PCAP packet generator and tester
+A more advanced pktgen configuration can be used with 4 threads to play packets from a PCAP file. We present two variants, 
+([with](https://github.com/tbarbette/fastclick/blob/master/conf/pktgen/pktgen-l2-mt-replaypcap.click)) and ([without](https://github.com/tbarbette/fastclick/blob/master/conf/pktgen/pktgen-l2-mt-playpcap.click))pre-loading PCAPs in memory.
+
+The final fully-fledged configuration, tester-l2-mt-replaycap.click ([online](https://github.com/tbarbette/fastclick/blob/master/conf/pktgen/pktgen-l2-mt-replaypcap.click)) also receives packets back on one interface (the same or another one), and computes the throughput, the latency of packets, and a few other statistics by numbering packets in the payload before pre-loading packets in memory. When packets go out the  number and time is marked and when a packet is received, a lookup is done to find the original time.
 
 
 
