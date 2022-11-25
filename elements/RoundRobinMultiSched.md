@@ -12,6 +12,7 @@ SYNOPSIS
 
 RoundRobinMultiSched
 
+<strong>Batching</strong>: Batching natively supported<br />
 <strong>Ports</strong>: one output, zero or more inputs<br />
 <strong>Processing</strong>: pull<br />
 
@@ -20,9 +21,8 @@ DESCRIPTION
 
 Each time a pull comes in the output, pulls from its inputs
 in turn until one produces a packet. It will retry this same
-input N times.  When the next pull
-comes in, it starts from the input after the one that
-last produced a packet.
+input N times. When the next pull comes in, it starts from the
+input after the one that last produced a packet.
 
 The inputs usually come from Queues or other pull schedulers.
 [RoundRobinSched](RoundRobinSched) uses notification to avoid pulling from empty inputs.

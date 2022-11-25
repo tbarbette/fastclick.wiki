@@ -36,6 +36,9 @@ problem). Default is true.
 * RANDOM —
 Boolean. If true, the added data is randomized. Exclusive with ZERO. Default is
 false.
+* MAXLENGTH —
+Int. If >0, it specifies the maximum length that a packet can have after padding.
+If the final length would be higher than this, the packet will be truncated to MAXLENGTH
 
 
 

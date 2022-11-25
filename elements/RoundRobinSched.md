@@ -12,6 +12,7 @@ SYNOPSIS
 
 RoundRobinSched
 
+<strong>Batching</strong>: Batching natively supported<br />
 <strong>Ports</strong>: one output, zero or more inputs<br />
 <strong>Processing</strong>: pull<br />
 
