@@ -10,6 +10,7 @@ General information is provided in the [main repository README.md](https://githu
 * [Using FastClick for **traffic generation**](FastClick-for-traffic-generation)
 * [Visualisation of Click graphs](https://github.com/tbarbette/fastclick/wiki/Visualisation-of-Click-graphs)
 * [How to get CPU load when using DPDK/polling?](How-to-get-CPU-load-when-using-DPDK-polling%3F)
+* [Flow subsystem and state management](flow-subsystem)
 
 ## Projects and Community Contributions
 * [Ongoing projects](Projects)
