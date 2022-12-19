@@ -4,4 +4,4 @@ This page is a stub
  * click-pretty
  * Metapost diagrams https://github.com/tbarbette/fastclick/tree/master/etc/diagrams
 
-More information at #104
+More information in issue [#104](https://github.com/tbarbette/fastclick/issues/104)
