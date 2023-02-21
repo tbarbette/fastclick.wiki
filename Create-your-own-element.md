@@ -38,7 +38,7 @@ class MyElement : public SimpleElement<MyElement> { public:
     const char *port_count() const              { return PORTS_1_1; }
 
     Packet *simple_action(Packet *);
-}
+};
 
 CLICK_ENDDECLS
 #endif
