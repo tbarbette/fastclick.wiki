@@ -80,7 +80,7 @@ class MyElementMT: public SimpleElement<MyElementMT> { public:
     inline Packet* simple_action(Packet *);
     static String read_handler(Element *e, void *thunk);
     void add_handlers();
-}
+};
 
 #endif
 ```
