@@ -9,7 +9,7 @@ Setup your DPDK environment. Version starting from 1.6 to the latest are support
 ```bash
 sudo apt install libelf-dev build-essential pkg-config zlib1g-dev libnuma-dev python3-pyelftools
 git clone git://dpdk.org/dpdk-stable
-cd dpdk
+cd dpdk-stable
 git checkout v22.11.2
 meson setup build -Dprefix=$(pwd)/install
 export DPDK_PATH=$(pwd)/install/
