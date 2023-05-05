@@ -1,34 +1,5 @@
 To achieve high throughput and low latency, one should use either Netmap or DPDK instead of the OS networking stacks. This also includes in-Kernel Click, which is far slower than userlevel Click when using one of those frameworks.
 
-
-Netmap
-------
-Be sure to install Netmap on your system then configure with :
-```bash
-./configure --with-netmap --enable-netmap-pool --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose --enable-select=poll CFLAGS="-O3" CXXFLAGS="-std=gnu++11 -O3"  --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-local --enable-zerocopy --enable-batch
-```
-to get the highest performance.
-
-An example configuration is:
-```
-FromNetmapDevice(netmap:eth0) -> CheckIPHeader(OFFSET 14) -> ToNetmapDevice(netmap:eth1)
-```
-
-To run click, do:
-```bash
-sudo bin/click -j 4 -a /path/to/config/file.click
-```
-Where 4 is the number of threads to use. The FromNetmapDevice will share the assigned cores themselves, do not pin the thread.
-
-We noted that Netmap performs better without MQ, or at least with a minimal amount of queues:
-ethtool -L eth% combined 1
-will set the number of Netmap queues to 1. No need to pin the IRQ of the queues as our FastClick implementation will
-take care of it. Just kill irqbalance.
-
-Also, be sure to read the sections of our paper about full push to make the faster configuration.
-
-The `--enable-netmap-pool` option allows to use Netmap buffers instead of Click malloc'ed buffers. This enhance performance as there is only one kind of buffer floating into Click. However with this option you need to place at least one From/ToNetmapDevice in your configuration and allocate enough Netmap buffers using NetmapInfo.
-
 DPDK
 ----
 Partial DPDK support is now reverted into vanilla Click (without support for
@@ -89,3 +60,33 @@ sudo click --dpdk -c '0x1' -n 4 --vdev 'net_af_xdp,iface=eth0' -- conf/dpdk/dpdk
 ```
 Check the page [AF_XDP PMD driver](https://doc.dpdk.org/guides/nics/af_xdp.html) for more information about the options.
 AF_XDP will be much faster than the PCAP and AF_PACKET option proposed above if your NIC is not natively compatible with DPDK.
+
+Netmap
+------
+Note: Arguably, DPDK has won against Netmap over time. We therefore recommend using DPDK instead of Netmap as subsequently, we also use DPDK more often and the integration is more featured. Netmap abstracts the interface with the driver, which prevents using advanced features of the NIC. DPDK, and FastClick, have support for NIC-assisted flow-steering for instance, marking packets in hardware, ... which Netmap can't provide.
+
+Be sure to install Netmap on your system then configure with :
+```bash
+./configure --with-netmap --enable-netmap-pool --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose --enable-select=poll CFLAGS="-O3" CXXFLAGS="-std=gnu++11 -O3"  --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-local --enable-zerocopy --enable-batch
+```
+to get the highest performance.
+
+An example configuration is:
+```
+FromNetmapDevice(netmap:eth0) -> CheckIPHeader(OFFSET 14) -> ToNetmapDevice(netmap:eth1)
+```
+
+To run click, do:
+```bash
+sudo bin/click -j 4 -a /path/to/config/file.click
+```
+Where 4 is the number of threads to use. The FromNetmapDevice will share the assigned cores themselves, do not pin the thread.
+
+We noted that Netmap performs better without MQ, or at least with a minimal amount of queues:
+ethtool -L eth% combined 1
+will set the number of Netmap queues to 1. No need to pin the IRQ of the queues as our FastClick implementation will
+take care of it. Just kill irqbalance.
+
+Also, be sure to read the sections of our paper about full push to make the faster configuration.
+
+The `--enable-netmap-pool` option allows to use Netmap buffers instead of Click malloc'ed buffers. This enhance performance as there is only one kind of buffer floating into Click. However with this option you need to place at least one From/ToNetmapDevice in your configuration and allocate enough Netmap buffers using NetmapInfo.
