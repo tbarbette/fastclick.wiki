@@ -7,7 +7,7 @@ batching, auto-thread assignment, thread vector, ...).
 
 Setup your DPDK environment. Version starting from 1.6 to the latest are supported. If you're using the very latest version and a problem happens, raise an issue. The following DPDK compilation and installation process will avoid installing DPDK globally, and install it instead in a subfolder. FastClick will be able to find DPDK by using pkg-config and the PKG_CONFIG_PATH environment variable. The dependencies are installed using apt, if you're on a non-debian system, the equivalent packages are easy to find.
 ```bash
-sudo apt install libelf-dev build-essential pkg-config zlib1g-dev libnuma-dev python3-pyelftools inja-build meson
+sudo apt install libelf-dev build-essential pkg-config zlib1g-dev libnuma-dev python3-pyelftools ninja-build meson
 git clone git://dpdk.org/dpdk-stable
 cd dpdk-stable
 git checkout v22.11.2
