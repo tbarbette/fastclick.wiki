@@ -12,10 +12,11 @@ git clone git://dpdk.org/dpdk-stable
 cd dpdk-stable
 git checkout v22.11.1
 meson setup build -Dprefix=$(pwd)/install
-export DPDK_PATH=$(pwd)/install/
+export DPDK_PATH=$(pwd)/install
 cd build
 ninja && ninja install
-export PKG_CONFIG_PATH=${DPDK_PATH}/lib/x86_64-linux-gnu/pkgconfig/:$PKG_CONFIG_PATH
+export PKG_CONFIG_PATH=${DPDK_PATH}/lib/x86_64-linux-gnu/pkgconfig/
+export LD_LIBRARY_PATH=${DPDK_PATH}/lib/x86_64-linux-gnu/:$LD_LIBRARY_PATH
 ```
 If instead you want to install DPDK globally, do not pass `-Dprefix` to meson, and PKG_CONFIG_PATH won't be needed.
 
