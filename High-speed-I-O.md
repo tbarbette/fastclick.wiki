@@ -30,7 +30,9 @@ An example configuration is:
 FromDPDKDevice(0) -> CheckIPHeader(OFFSET 14) -> ToDPDKDevice(1)
 ```
 
-To run click with DPDK, you can add the usual EAL parameters:
+DPDK uses hugepages that must be configured to launch a DPDK application. See [the DPDK documentation](https://doc.dpdk.org/guides/linux_gsg/sys_reqs.html#linux-gsg-hugepages) if hugepages are not enabled. Alternatively, below after --dpdk you might add "--no-huge -m 1024" to avoid using hugepages. That will however decrease performance.
+
+To run click with DPDK, you can add the usual DPDK EAL parameters:
 ```bash
 sudo bin/click --dpdk -c 0xf -n 4 -- /path/to/config/file.click
 ```
