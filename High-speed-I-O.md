@@ -2,8 +2,7 @@ To achieve high throughput and low latency, one should use either Netmap or DPDK
 
 DPDK
 ----
-Partial DPDK support is now reverted into vanilla Click (without support for
-batching, auto-thread assignment, thread vector, ...).
+Note : partial DPDK support is now reverted into vanilla Click. The version in FastClick is more maintained and much more full-featured, as the version in vanilla Click does not support batching, auto-thread assignment, thread vector, ...
 
 Setup your DPDK environment. Version starting from 1.6 to the latest are supported. If you're using the very latest version and a problem happens, raise an issue. The following DPDK compilation and installation process will avoid installing DPDK globally, and install it instead in a subfolder. FastClick will be able to find DPDK by using pkg-config and the PKG_CONFIG_PATH environment variable. The dependencies are installed using apt, if you're on a non-debian system, the equivalent packages are easy to find.
 ```bash
