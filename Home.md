@@ -5,6 +5,7 @@ General information is provided in the [main repository README.md](https://githu
 ## Usage
 * [Tutorials & Learning Click **basics**](Tutorial)
 * [How to achieve **High-speed I/O**](High-speed-I-O)
+* [Docker](Docker)
 * [**Elements** documentation](Elements)
 * [How to access **handlers**](Handlers)
 * [Using FastClick for **traffic generation**](FastClick-for-traffic-generation)
