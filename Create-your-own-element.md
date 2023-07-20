@@ -51,6 +51,8 @@ The class_name() defines the element name, usually identical to the class. And p
 
 The simple_action function will be called for every packets passing by. The .hh file only contains the declaration, the core of the code is in the .cc file.
 
+Further information on the packet object can be found at: include/click/packet.hh
+
 # Multi-threaded element
 
 FastClick's performance also reside in multi-threading. The multi-threading is implicit in Click, multiple threads may follow a path. For instance in a `FromDPDKDevice(0) -> MyElementMT -> Discard;` configuration the FromDPDKDevice element will use as many threads as possible (one per available cores) to forward packets through MyElementMT. Therefore MyElementMT must be thread-safe.
