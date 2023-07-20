@@ -17,6 +17,7 @@ CLICK_DECLS
 Packet *
 MyElement::simple_action(Packet *p) {
     click_chatter("Received a packet of size %d !", p->length());
+    return p;
 }
 
 CLICK_ENDDECLS
