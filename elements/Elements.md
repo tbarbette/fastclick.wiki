@@ -3,7 +3,7 @@ Elements
 
 This page lists Click element classes that have manual page documentation.
 
-**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#context-sybsystem">Context&nbsp;Sybsystem</a>&nbsp;- <a href="#flow-subsystem">Flow&nbsp;Subsystem</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#research-elements">Research&nbsp;elements</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#tunneling">Tunneling</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#analysis">analysis</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#paint2">Paint2</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
+**By function:** <a href="#basic-sources-and-sinks">Basic&nbsp;Sources&nbsp;and&nbsp;Sinks</a>&nbsp;- <a href="#basic-classification-and-selection">Basic&nbsp;Classification&nbsp;and&nbsp;Selection</a>&nbsp;- <a href="#basic-packet-transfer">Basic&nbsp;Packet&nbsp;Transfer</a>&nbsp;- <a href="#counters">Counters</a>&nbsp;- <a href="#context-sybsystem">Context&nbsp;Sybsystem</a>&nbsp;- <a href="#flow-subsystem">Flow&nbsp;Subsystem</a>&nbsp;- <a href="#timestamps">Timestamps</a>&nbsp;- <a href="#basic-packet-modification">Basic&nbsp;Packet&nbsp;Modification</a>&nbsp;- <a href="#packet-storage">Packet&nbsp;Storage</a>&nbsp;- <a href="#active-queue-management">Active&nbsp;Queue&nbsp;Management</a>&nbsp;- <a href="#packet-scheduling">Packet&nbsp;Scheduling</a>&nbsp;- <a href="#traffic-shaping">Traffic&nbsp;Shaping</a>&nbsp;- <a href="#information-elements">Information&nbsp;Elements</a>&nbsp;- <a href="#network-devices">Network&nbsp;Devices</a>&nbsp;- <a href="#host-and-socket-communication">Host&nbsp;and&nbsp;Socket&nbsp;Communication</a>&nbsp;- <a href="#ethernet">Ethernet</a>&nbsp;- <a href="#arp">ARP</a>&nbsp;- <a href="#ipv4">IPv4</a>&nbsp;- <a href="#ipv4-routing">IPv4&nbsp;Routing</a>&nbsp;- <a href="#icmp">ICMP</a>&nbsp;- <a href="#network-address-translation">Network&nbsp;Address&nbsp;Translation</a>&nbsp;- <a href="#tcp">TCP</a>&nbsp;- <a href="#udp">UDP</a>&nbsp;- <a href="#gtp">GTP</a>&nbsp;- <a href="#applications">Applications</a>&nbsp;- <a href="#trace-manipulation">Trace&nbsp;Manipulation</a>&nbsp;- <a href="#tcp-ip-measurement">TCP/IP&nbsp;Measurement</a>&nbsp;- <a href="#aggregates">Aggregates</a>&nbsp;- <a href="#ipv6">IPv6</a>&nbsp;- <a href="#ipsec">IPsec</a>&nbsp;- <a href="#crcs">CRCs</a>&nbsp;- <a href="#paint-annotations">Paint&nbsp;Annotations</a>&nbsp;- <a href="#research-elements">Research&nbsp;elements</a>&nbsp;- <a href="#annotations">Annotations</a>&nbsp;- <a href="#debugging">Debugging</a>&nbsp;- <a href="#control">Control</a>&nbsp;- <a href="#thread-management">Thread&nbsp;Management</a>&nbsp;- <a href="#tunneling">Tunneling</a>&nbsp;- <a href="#regression-tests">Regression&nbsp;Tests</a>&nbsp;- <a href="#grid">Grid</a>&nbsp;- <a href="#paint2">Paint2</a>&nbsp;- <a href="#wifi">Wifi</a>&nbsp;- <a href="#wireless-accesspoint">Wireless&nbsp;AccessPoint</a>&nbsp;- <a href="#wireless-station">Wireless&nbsp;Station</a>&nbsp;- <a href="#miscellaneous">Miscellaneous</a>
 
 **[Alphabetical list](#alphabetical-list)**
 
@@ -59,6 +59,7 @@ Counters
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
 * **[BatchStats](BatchStats)** — keep statistics about batching
 * **[BurstStats](BurstStats)** — keep statistics about bursts, defined as the number of packets from the same flow following each others
+* **[AverageCounterMP](AverageCounterMP)** — measures historical packet count and rate, atomic version
 * **[Counter](Counter)** — measures packet count and rate
 * **[CounterFile](CounterFile)** — measures packet count and writes it to file
 * **[CounterMP](CounterMP)**
@@ -78,7 +79,6 @@ Context Sybsystem
 * **[IPIn](IPIn)** — entry point of an IP path in the stack of the middlebox
 * **[IPOut](IPOut)** — exit point of an IP path in the stack of the middlebox
 * **[MidStat](MidStat)** — Count the number of bytes and packets in sessions.
-This element is not context aware. So it would count dups etc. [FlowCounter](FlowCounter) is.
 * **[SimpleTCPReorder](SimpleTCPReorder)** — Reorders TCP packets for the ctx subsystem
 * **[SimpleTCPRetransmitter](SimpleTCPRetransmitter)** — Retransmit TCP packets for the ctx subsystem
 * **[TCPClientAck](TCPClientAck)** — ACKs TCP packet, for the CTX subsystem.
@@ -93,9 +93,8 @@ Flow Subsystem
 * **[ConsistencyCheck](ConsistencyCheck)** — Check flow consistency
 * **[CrossRSS](CrossRSS)** — Simulator for CrossRSS. See the CoNEXT Poster.
 * **[FlowAcquire](FlowAcquire)** — Acquire one flow reference count the first time a flow passes by
-* **[FlowCounter](FlowCounter)** — Counts all flows passing by, the number of active flows, and the number of
-packets per flow.
 * **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
+* **[FlowCounter](FlowCounter)** — Counts the number of flows and packets per flow
 * **[FlowIPLoadBalancer](FlowIPLoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
 * **[FlowIPLoadBalancerReverse](FlowIPLoadBalancerReverse)** — Reverse side for FlowIPLoadBalancerReverse.
 * **[FlowIPManager](FlowIPManager)** —      FCB packet classifier - cuckoo shared-by-all-threads
@@ -104,6 +103,8 @@ packets per flow.
 * **[FlowL2LoadBalancer](FlowL2LoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
 * **[FlowLock](FlowLock)** — Flock the downards path per-flow, so packets of the same flow cannot go further at the same time.
 * **[FlowPaint](FlowPaint)** — sets packet FlowPaint annotations
+* **[FlowPrint](FlowPrint)** — Displays information about the FCB stack
+* **[FlowRateLimiter](FlowRateLimiter)** — Counts the number of packets per flow and let packet through only if it has at least N packets.
 * **[FlowSwitch](FlowSwitch)** — Port load-balancer
 * **[IPLoadBalancer](IPLoadBalancer)** — TCP&#38;UDP load-balancer, without SNAT
 * **[L2LoadBalancer](L2LoadBalancer)** — Stateless L2 load-balancer
@@ -115,6 +116,8 @@ Timestamps
 ----------
 
 * **[AdjustTimestamp](AdjustTimestamp)** — adjust the time in the packet's timestamp annotation
+* **[CheckNumberPacket](CheckNumberPacket)**
+* **[NumberPacket](NumberPacket)**
 * **[RecordTimestamp](RecordTimestamp)** — Record timestamp in memory
 * **[SetTimestamp](SetTimestamp)** — store the time in the packet's timestamp annotation
 * **[SetTimestampDelta](SetTimestampDelta)** — replace packet timestamps with deltas
@@ -191,6 +194,7 @@ Traffic Shaping
 * **[BandwidthShaper](BandwidthShaper)** — shapes traffic to maximum rate (bytes/s)
 * **[Block](Block)** — drops packets with high rate
 * **[Burster](Burster)** — pull-to-push converter
+* **[CompareBlock](CompareBlock)** — drops packets out of rate range
 * **[DelayShaper](DelayShaper)** — shapes traffic to meet delay requirements
 * **[DelayUnqueue](DelayUnqueue)** — delay-inducing pull-to-push converter
 * **[LinkUnqueue](LinkUnqueue)** — link emulator
@@ -437,6 +441,7 @@ Trace Manipulation
 * **[FromNLANRDump](FromNLANRDump)** — reads packets from an NLANR file
 * **[FromTcpdump](FromTcpdump)** — reads packets from an ASCII tcpdump output file
 * **[Replay](Replay)** — replay an input of packets at a given speed
+* **[ReplayUnqueue](ReplayUnqueue)** — replay an input of packets at a given speed, pull to push
 * **[SimPacketAnalyzer](SimPacketAnalyzer)** — superclass for entering packet analyses in an ns2 trace
 * **[ToDump](ToDump)** — writes packets to a tcpdump file
 * **[ToIPFlowDumps](ToIPFlowDumps)** — creates separate trace files for each TCP/UDP flow
@@ -885,6 +890,7 @@ Alphabetical list
 * **[Clipboard](Clipboard)** — copies data from one packet to another
 * **[CLPTest](CLPTest)** — runs regression tests for CLP command line parser
 * **[CoDel](CoDel)** — drops packets according to CoDel
+* **[CompareBlock](CompareBlock)** — drops packets out of rate range
 * **[ComparePackets](ComparePackets)** — compare packets in pairs
 * **[ConfParseTest](ConfParseTest)** — run regression tests for configuration parsing
 * **[ConsistencyCheck](ConsistencyCheck)** — Check flow consistency
@@ -986,7 +992,9 @@ packets per flow.
 * **[FlowLock](FlowLock)** — Flock the downards path per-flow, so packets of the same flow cannot go further at the same time.
 * **[FlowMinLoadSwitch](FlowMinLoadSwitch)** — splits flows across its ports selecting the less-loaded one
 * **[FlowPaint](FlowPaint)** — sets packet FlowPaint annotations
+* **[FlowPrint](FlowPrint)** — Displays information about the FCB stack
 * **[FlowRandLoad](FlowRandLoad)** — Artificial CPU load, randomly selected per-flow
+* **[FlowRateLimiter](FlowRateLimiter)** — Counts the number of packets per flow and let packet through only if it has at least N packets.
 * **[FlowStack](FlowStack)**
 * **[FlowStrip](FlowStrip)** — FlowStrips bytes from front of packets
 * **[FlowSwitch](FlowSwitch)** — Port load-balancer
@@ -1224,6 +1232,7 @@ returns the underlying 802.11 packet.
 * **[RED](RED)** — drops packets according to RED
 * **[Reframe](Reframe)** — reframes a fragmented stream of packets
 * **[Replay](Replay)** — replay an input of packets at a given speed
+* **[ReplayUnqueue](ReplayUnqueue)** — replay an input of packets at a given speed, pull to push
 * **[ResetIPChecksum](ResetIPChecksum)** — sets IP packets' checksums
 * **[Resize](Resize)** — adjust packet length.
 * **[RFC2507Comp](RFC2507Comp)** — RFC2507 IPv4/TCP header compressor.
