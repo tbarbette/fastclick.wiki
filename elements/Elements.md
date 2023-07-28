@@ -29,11 +29,13 @@ Basic Classification and Selection
 * **[CheckLength](CheckLength)** — drops large packets
 * **[Classifier](Classifier)** — classifies packets by contents
 * **[FlowMinLoadSwitch](FlowMinLoadSwitch)** — splits flows across its ports selecting the less-loaded one
+* **[GroupRegexClassifier](GroupRegexClassifier)** — classifies packets by contents
 * **[HashSwitch](HashSwitch)** — classifies packets by hash of contents
 * **[InputSwitch](InputSwitch)** — accepts packet stream from settable input
 * **[IPRRSwitch](IPRRSwitch)** — splits flows across its ports in a round-robin fashion
 * **[RandomSample](RandomSample)** — samples packets with some probability
 * **[RandomSwitch](RandomSwitch)** — sends packets to random outputs
+* **[RegexClassifier](RegexClassifier)** — classifies packets by contents
 * **[RoundRobinSwitch](RoundRobinSwitch)** — sends packets to round-robin outputs
 * **[StaticSwitch](StaticSwitch)** — sends packet stream to fixed output
 * **[StrideSwitch](StrideSwitch)** — sends packets to stride-scheduled outputs
@@ -57,9 +59,10 @@ Counters
 
 * **[AverageBatchCounter](AverageBatchCounter)** — keep average statistics about batching since last reset and last tick
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
+* **[AverageCounterIMP](AverageCounterIMP)** — measures historical packet count and rate, per-thread version
+* **[AverageCounterMP](AverageCounterMP)** — measures historical packet count and rate, atomic version
 * **[BatchStats](BatchStats)** — keep statistics about batching
 * **[BurstStats](BurstStats)** — keep statistics about bursts, defined as the number of packets from the same flow following each others
-* **[AverageCounterMP](AverageCounterMP)** — measures historical packet count and rate, atomic version
 * **[Counter](Counter)** — measures packet count and rate
 * **[CounterFile](CounterFile)** — measures packet count and writes it to file
 * **[CounterMP](CounterMP)**
@@ -93,8 +96,8 @@ Flow Subsystem
 * **[ConsistencyCheck](ConsistencyCheck)** — Check flow consistency
 * **[CrossRSS](CrossRSS)** — Simulator for CrossRSS. See the CoNEXT Poster.
 * **[FlowAcquire](FlowAcquire)** — Acquire one flow reference count the first time a flow passes by
-* **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
 * **[FlowCounter](FlowCounter)** — Counts the number of flows and packets per flow
+* **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
 * **[FlowIPLoadBalancer](FlowIPLoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
 * **[FlowIPLoadBalancerReverse](FlowIPLoadBalancerReverse)** — Reverse side for FlowIPLoadBalancerReverse.
 * **[FlowIPManager](FlowIPManager)** —      FCB packet classifier - cuckoo shared-by-all-threads
@@ -637,12 +640,6 @@ is selected randomly per-flow. So some flows are heavy, some flows are light.
 * **[VectorTest](VectorTest)** — runs regression tests for Vector
 * **[WorkPackage](WorkPackage)** — Compute a random number for a certain amount of W time, and makes N accesses to
 
-analysis
---------
-
-* **[CheckNumberPacket](CheckNumberPacket)**
-* **[NumberPacket](NumberPacket)**
-
 Grid
 ----
 
@@ -801,6 +798,7 @@ Miscellaneous
 * **[HTTPServer](HTTPServer)**
 * **[JiffieClock](JiffieClock)** — Aggregate jiffies at CLICK&#95;HZ frequency instead of relying on TSC.
 * **[LinuxClock](LinuxClock)** — Use Linux to get time
+* **[RegexMatcher](RegexMatcher)** — classifies packets by contents
 * **[TSCClock](TSCClock)** — TSC-based user clock
 * **[WebServer](WebServer)**
 * **[XDPLoader](XDPLoader)** — Load a BPF program at PATH into the XDP device DEV
@@ -849,6 +847,8 @@ Alphabetical list
 * **[AverageBatchCounter](AverageBatchCounter)** — keep average statistics about batching since last reset and last tick
 * **[AverageCounter](AverageCounter)** — measures historical packet count and rate
 * **[BalancedThreadSched](BalancedThreadSched)** — bin packing scheduler
+* **[AverageCounterIMP](AverageCounterIMP)** — measures historical packet count and rate, per-thread version
+* **[AverageCounterMP](AverageCounterMP)** — measures historical packet count and rate, atomic version
 * **[BandwidthMeter](BandwidthMeter)** — classifies packet stream by arrival rate
 * **[BandwidthRatedSplitter](BandwidthRatedSplitter)** — splits flow of packets at specified bandwidth rate
 * **[BandwidthRatedUnqueue](BandwidthRatedUnqueue)** — pull-to-push converter
@@ -978,8 +978,7 @@ and the timestamp if defined in the timestamp anno
 * **[FixSrcLoc](FixSrcLoc)**
 * **[FloodingLocQuerier](FloodingLocQuerier)** — Sets Grid Destination location by running a flooding query protocol
 * **[FlowAcquire](FlowAcquire)** — Acquire one flow reference count the first time a flow passes by
-* **[FlowCounter](FlowCounter)** — Counts all flows passing by, the number of active flows, and the number of
-packets per flow.
+* **[FlowCounter](FlowCounter)** — Counts the number of flows and packets per flow
 * **[FlowHyperScan](FlowHyperScan)** — Flow-based IDS using the HyperScan library
 * **[FlowInfo](FlowInfo)** — specifies flow codes
 * **[FlowIPLoadBalancer](FlowIPLoadBalancer)** — TCP &#38; UDP load-balancer, without SNAT
@@ -1047,6 +1046,7 @@ for the current router exectuable.
 * **[GridProxy](GridProxy)**
 * **[GridRouteTable](GridRouteTable)** — Run DSDV-like local routing protocol
 * **[GridTxError](GridTxError)** — Reports packet transmission error to Grid logging infrastructure
+* **[GroupRegexClassifier](GroupRegexClassifier)** — classifies packets by contents
 * **[GTPDecap](GTPDecap)**
 * **[GTPEncap](GTPEncap)**
 * **[GTPLookup](GTPLookup)** — Encapsulates packets in their intended GTP return id.
@@ -1149,7 +1149,6 @@ for other elements
 * **[Message](Message)** — prints a message on configuration
 * **[Meter](Meter)** — classifies packet stream by rate (pkt/s)
 * **[MidStat](MidStat)** — Count the number of bytes and packets in sessions.
-This element is not context aware. So it would count dups etc. [FlowCounter](FlowCounter) is.
 * **[MixedQueue](MixedQueue)** — stores packets in a FIFO/LIFO queue
 * **[MonitoringReportSocket](MonitoringReportSocket)** — a socket transport (user-level)
 * **[MoveData](MoveData)** — changes packet data
@@ -1231,6 +1230,8 @@ returns the underlying 802.11 packet.
 * **[RecordTimestamp](RecordTimestamp)** — Record timestamp in memory
 * **[RED](RED)** — drops packets according to RED
 * **[Reframe](Reframe)** — reframes a fragmented stream of packets
+* **[RegexClassifier](RegexClassifier)** — classifies packets by contents
+* **[RegexMatcher](RegexMatcher)** — classifies packets by contents
 * **[Replay](Replay)** — replay an input of packets at a given speed
 * **[ReplayUnqueue](ReplayUnqueue)** — replay an input of packets at a given speed, pull to push
 * **[ResetIPChecksum](ResetIPChecksum)** — sets IP packets' checksums
