@@ -1,6 +1,6 @@
 # Welcome to the FastClick wiki!
 
-General information is provided in the [main repository README.md](https://github.com/tbarbette/fastclick/README.md)
+General information is provided in the [main repository README.md](https://github.com/tbarbette/fastclick/blob/main/README.md)
 
 ## Usage
 * [Tutorials & Learning Click **basics**](Tutorial)
