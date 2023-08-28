@@ -8,9 +8,15 @@
 
 * **[2023 - P4SFC](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9743611&casa_token=H79jSlJrm5YAAAAA:SEqeF11NteOvO60MwHIBo3g0fZnE-F9gwW365Krou4eVwnZbhTeOdXPMoz7VcpDxMbf5ZGbw9yi-&tag=1)** Offloads some portion of NFV chains in a P4 switch. Some part might still need to run in FastClick, so we classify it here.
 
+* **[2023 - Ribosome](https://www.usenix.org/conference/nsdi23/presentation/scazzariello)** uses a P4 switch to store payload on unused memory of servers through RDMA while processing only headers on a P4 switch, enabling terabit-worth of data analysis on a single server.
+
 * **[2023 - Impact of IOTLB](https://peerj.com/articles/cs-1385/)** "Overcoming the IOTLB wall for multi-100-Gbps Linux-based networking" looks at the impact of the IOTLB using FastClick.
 
 * **[2022 - The Benefits of General-Purpose On-NIC Memory](https://dl.acm.org/doi/10.1145/3503222.3507711)** is a paper published at ASPLOS'22 using FastClick as prototype to show how much using NIC memory can improve performance.
+
+* **[2022 - Gallium](https://dl.acm.org/doi/pdf/10.1145/3387514.3405869)** analyses a Click pipeline to run some parts on a P4 switch. Gallium saves 21-79% of processing cycles and reduces latency by about 31% across various software middleboxes.
+
+* **[2022 - Packet Order Matters](https://www.usenix.org/conference/nsdi22/presentation/ghasemirahni)** uses FastClick to reorder packets in a small us-scale window, allowing to increase temporal and spatial locality and increase server efficiency.
 
 * **[2022 - Morpheus](https://dl.acm.org/doi/abs/10.1145/3503222.3507769)** applies run-time optimizations to FastClick to avoid trampolines and streamline the binary for heavy hitters.
 
@@ -40,8 +46,6 @@ In our [USENIX NSDI 2018 paper](https://www.usenix.org/conference/nsdi18/present
 
 * **[2016 - SplitBox](https://dl.acm.org/doi/abs/10.1145/2940147.2940150)** uses FastClick for its privacy-preserving firewall dataplane.
 
-
-
 ## Academic work using FastClick only as a point of comparison
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
 
@@ -50,6 +54,13 @@ Contrary to the previous section, these papers only run FastClick as a point of 
 * [OpenPATH](https://www.sciencedirect.com/science/article/pii/S1084804521002022?via%3Dihub) is a service chaining framework that analyses dependencies between NF to enable parallelism. It compares with VPP, BESS and FastClick and performs better as it uses a different I/O virtualization mechanism, likely orthogonal to the performance of NFs themselves.
 
 * [mmb](https://arxiv.org/pdf/1904.11277.pdf) is an arxiv paper which compares to FastClick here and there as part of the evaluation of their technique to build a stateless and stateful matching algorithm. Forwarding performance are similar. The firewall is performing worst because of the algorithm used in Click is an LPM as stated in 4.3.2 and authors actually use a 5-tuple match which is a very different, much more limited kind of matching. Recent work on FlowIPManager+FlowIPNAT enables "thread-safe" and much more efficient multi-threading than IPRewriter. Though, using per-thread NAT is still a better approach, allowed by recent NICs as they can ensure returning packets go on the right core (symmetric 2-tuple RSS or port range classification).
+
+
+## As a packet generator
+
+Somehow deserve its own category. The wiki contains information about advanced use case to build a fit-for-purpose packet generator.
+
+ * **[2020 - Letting off STEAM: Distributed Runtime Traffic Scheduling for Service Function Chaining](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9155404&casa_token=ImKEgz3ESYEAAAAA:O973--hRhsE9h-9Bsu-V6BFpk1vR4Vqzhfm6bjhg2c6ckpZuDMbWyGOG1OnWP6tT3j9VCYocdOc2&tag=1)**
 
 ## Complete citation list
 The complete publication list mentioning FastClick can be found at [google scholar's FastClick citations](https://scholar.google.be/scholar?cites=7779603294942528195)
