@@ -6,8 +6,6 @@
 
 * **[2023 - LemonNFV](https://www.usenix.org/system/files/nsdi23-li-hao.pdf)** LemonNFV loads NFs into a single process down to the binary level, schedules them using an intercepted I/O, and isolates them with the help of a restricted memory allocator. Experiments show that LemonNFV can consolidate 5 complex NFs without modifying the native code.
 
-* **[2023 - P4SFC](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9743611&casa_token=H79jSlJrm5YAAAAA:SEqeF11NteOvO60MwHIBo3g0fZnE-F9gwW365Krou4eVwnZbhTeOdXPMoz7VcpDxMbf5ZGbw9yi-&tag=1)** Offloads some portion of NFV chains in a P4 switch. Some part might still need to run in FastClick, so we classify it here.
-
 * **[2023 - Ribosome](https://www.usenix.org/conference/nsdi23/presentation/scazzariello)** uses a P4 switch to store payload on unused memory of servers through RDMA while processing only headers on a P4 switch, enabling terabit-worth of data analysis on a single server.
 
 * **[2023 - Impact of IOTLB](https://peerj.com/articles/cs-1385/)** "Overcoming the IOTLB wall for multi-100-Gbps Linux-based networking" looks at the impact of the IOTLB using FastClick.
@@ -33,6 +31,8 @@
 * **[2020 - ddio-bench](https://github.com/aliireza/ddio-bench)** uses FastClick and Metron to measure the performance Data Direct I/O (DDIO) technology in different scenarios. The [paper](https://www.usenix.org/conference/atc20/presentation/farshin).
 
 * **[2020 - Cheetah](https://github.com/cheetahlb/)** is a load-balancer presented at NSDI'20. Cheetah is a new load balancer that solves the challenge of remembering which connection was sent to which server without the traditional trade off between uniform load balancing and efficiency. Cheetah is up to 5 times faster than stateful load balancers and can support advanced balancing mechanisms that reduce the flow completion time by a factor of 2 to 3x without breaking connections, even while adding and removing servers.
+
+* **[2020 - P4SFC](https://ieeexplore.ieee.org/abstract/document/9391530)** Offloads some portion of NFV chains in a P4 switch. Some part might still need to run in FastClick, so we classify it here.
 
 * **2019 - RSS++** performs load and state-aware intra-server load-balancing. [RSS++](https://github.com/rsspp) works by _tweaking NICs' RSS indirection tables_. To do so, RSS++ monitors the load of each RSS bucket and solves an optimization problem to re-assign RSS buckets to different CPU cores. Moreover, RSS++ proposes a state migration algorithm to avoid synchronization problems when rebalancing. RSS++ can load-balance either FastClick applications or _any socket application_ by attaching to XDP using BPF code and ethtool to change the indirection table. This is NOT Click in Kernel mode, it only uses standard APIs to communicate with the Kernel.
 In our [ACM CoNEXT 2019 paper](https://conferences2.sigcomm.org/co-next/2019/#!/program) we demonstrated how  RSS++ evenly balances 100 Gbps of iperf traffic across 12 CPU cores of an 18-core server, while a regular RSS-based iperf server requires the entire processing capacity (i.e., 18 cores). RSS++ not only saves 6 CPU cores (a third of the server's capacity) but also dramatically reduces the tail latency of the iperf server by 4.5x. Find more exciting results in our [paper](http://kth.diva-portal.org/smash/get/diva2:1371780/FULLTEXT01.pdf).
