@@ -49,7 +49,7 @@ In our [USENIX NSDI 2018 paper](https://www.usenix.org/conference/nsdi18/present
 ## Academic work using FastClick only as a point of comparison
 Contrary to the previous section, these papers only run FastClick as a point of comparison.
 
-* **[2018 - Comparing the performance of state-of-the-art software switches for NFV](https://www.researchgate.net/profile/Tianzhu_Zhang6/publication/337775257_Comparing_the_performance_of_state-of-the-art_software_switches_for_NFV/links/5dec0f4f299bf10bc3495146/Comparing-the-performance-of-state-of-the-art-software-switches-for-NFV.pdf)** compares FastClick with others frameworks such as VPP and BESS. VPP shows generally lower performance. BESS is generally performing faster, but also has less features. This difference is now compensated by PacketMill's improvement.
+* **[2021- Comparing the performance of state-of-the-art software switches for NFV](https://www.researchgate.net/profile/Tianzhu_Zhang6/publication/337775257_Comparing_the_performance_of_state-of-the-art_software_switches_for_NFV/links/5dec0f4f299bf10bc3495146/Comparing-the-performance-of-state-of-the-art-software-switches-for-NFV.pdf)** compares FastClick with others frameworks such as VPP and BESS. VPP shows generally lower performance. BESS is generally performing faster, but also has less features. This difference is now compensated by PacketMill's improvement.
 
 * [OpenPATH](https://www.sciencedirect.com/science/article/pii/S1084804521002022?via%3Dihub) is a service chaining framework that analyses dependencies between NF to enable parallelism. It compares with VPP, BESS and FastClick and performs better as it uses a different I/O virtualization mechanism, likely orthogonal to the performance of NFs themselves.
 
