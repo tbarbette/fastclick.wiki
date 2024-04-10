@@ -25,6 +25,6 @@ General information is provided in the [main repository README.md](https://githu
 * [Create your own element](Create-your-own-element)
 * [Writing Element documentation](Elementdoc)
 * [Differences between FastClick and Click](Differences-between-FastClick-and-Click)
-* [Click datastructures](Click Datastructures)
+* [Click datastructures](Click-Datastructures)
 
 For other documentation, please refer to the older mainline [Click wiki](https://github.com/kohler/click/wiki)
