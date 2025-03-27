@@ -1,11 +1,10 @@
-Click Under the Hood
-====================
-
-The following page explains how Click actually works under the hood. The
+The following page explains how the **original** Click actually works under the hood. The
 explanation is initially based on single-threaded, user-level click; we
 discuss multi-threaded and kernel mode Click in later sections of this
 document. Also note that line numbers might differ slightly depending on which
 source version you have.
+
+Changes related to FastClick are discussed in other documents.
 
 This document assumes you have read the Click SOSP paper or the Click thesis.
 Three dots in code excerpts ("...") denote that irrelevant lines of code have
