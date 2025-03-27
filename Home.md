@@ -19,6 +19,7 @@ General information is provided in the [main repository README.md](https://githu
 * [Community Contributions](Community-Contributions)
 
 ## Internals
+* [Click Under The Hood](Click-Under-the-Hood)
 * [Extending FastClick](Extending-FastClick)
 * [Batching](Batching)
 * [Continuous Integration and testing suite](Continuous-Integration)
