@@ -15,7 +15,7 @@ There are ways to avoid --network-host, for instance using VFIO. But for testing
 
 Alternatively, you can also use --no-huge instead of binding hugepages, and use a generic driver. That will decrease performance but will enable using DPDK without any hastle.
 ```
-docker runfastclick-dpdk:generic --dpdk --no-huge --vdev=eth_af_packet0,iface=eth0,blocksz=4096,framesz=2048,framecnt=512,qpairs=1,qdisc_bypass=0 -- -e "FromDPDKDevice(0) -> Discard;"
+docker run tbarbette/fastclick-dpdk:generic --dpdk --no-huge --vdev=eth_af_packet0,iface=eth0,blocksz=4096,framesz=2048,framecnt=512,qpairs=1,qdisc_bypass=0 -- -e "FromDPDKDevice(0) -> Discard;"
 ```
 You might also use AF_XDP which will come with a lower performance cost, check the [DPDK page](https://github.com/tbarbette/fastclick/wiki/High-speed-I-O#dpdk).
 
