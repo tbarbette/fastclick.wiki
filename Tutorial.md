@@ -4,7 +4,7 @@ This tutorial is an introduction to userlevel FastClick. It does not especially 
 Configure and compile FastClick in userlevel mode, with multi-threading enabled.
 ```bash
 ./configure --enable-userlevel --disable-linuxmodule --enable-user-multithread
-make
+make -j 4
 ```
 FastClick will be built in bin/click, `sudo make install` will make it available system-wide. If you're going to develop in Click, this is not necessarly a good idea as you may have difference in includes.
 
