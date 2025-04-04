@@ -4,7 +4,7 @@ The Docker images are built with DPDK, but the `--enable-dpdk-packet` flag is no
 
 Without DPDK:
 ```
-docker run -it fastclick-dpdk:generic -e "FromDevice(eth0) -> Discard;"
+docker run -it tbarbette/fastclick-dpdk:generic -e "FromDevice(eth0) -> Discard;"
 ```
 
 With DPDK, you need to bind the hugepages, assuming they're mounted on /mnt/huge:
